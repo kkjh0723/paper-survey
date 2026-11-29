@@ -1,10 +1,64 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "groups": [
     {
       "key": "new",
       "label": "새로 공개된 논문",
       "items": [
+        {
+          "id": "2611.34675",
+          "title": "RoboEvo²: Recursive Robot Self-Improvement via Harness–Policy Co-Evolution",
+          "authors": "Chenzhi Liu, Jiehong Lin, Wei Huang, Xuzhao Huang, Haoyuan Li, Yang Zhang, Junchao Huang, Chenyeyang Cai, Bo Wang, Kazuhiro Kosuge, Zhongrui Wang, Xiaojuan Qi · HKU · 저장대 · SUSTech · CUHK-Shenzhen · CityU HK",
+          "summary_ko": "VLA(카메라 영상·언어 지시를 받아 로봇 행동을 직접 내는 모델) 정책과 코딩 에이전트의 하네스가 서로를 번갈아 키우는 자기개선 틀이다. 하네스(harness)는 에이전트가 쓰는 실행 가능한 스킬 코드 모음, 경험 기억, 라우팅(상황마다 코드와 정책 중 누구에게 맡길지 정하는 규칙)을 묶은 소프트웨어 층을 말한다. 문제의식은 이렇다. VLA는 빠르고 매끄럽지만 장면이 바뀌면 사람 시연을 더 모아야 한다. 추론 에이전트는 사전지식으로 해법을 찾아내지만 매번 생각하고 고치는 데 시간과 API 비용이 든다. 기존 자기개선 연구는 정책을 고정한 채 하네스만 키우거나, 하네스를 고정한 채 정책만 키웠다. RoboEvo²는 둘을 한 루프로 묶는다. 한 라운드는 네 단계다. ① 현재 정책으로 과제를 돌려 성공과 실패를 나눈다. ② 정책→하네스(P2H) 진화 단계에서는 VLM 기반 코딩 에이전트가 실패 하나하나를 진단하고 세 갈래 해법을 병렬로 찾는다. Code는 기존 스킬 코드를 고쳐 쓴다. Code+ICL은 시연 하나를 예시로 참고해 코드를 고친다(ICL: in-context learning, 예시를 맥락에 넣어 따라 하게 하는 방식). Code+Policy는 코드와 현재 정책을 섞어 하위목표를 나눠 맡긴다. 성공한 후보가 여럿이면 동작 저크(jerk: 가속도의 변화율로, 작을수록 움직임이 부드럽다)가 가장 작은 것을 고른다. 검증된 수정은 스킬 라이브러리·라우팅·기억에 합치되, 평가에서 나아질 때만 채택한다. ③ 하네스→정책(H2P) 진화 단계에서는 정책의 성공 궤적과 에이전트가 만든 검증된 수정 궤적으로 지도학습을 한다. 여기에 '반사실 선호 증류(CPD: Counterfactual Preference Distillation)'를 더한다. 같은 시작 상태에서 정책이 실패한 행동과 에이전트가 성공시킨 행동을 짝지어, 성공 행동을 더 잘 따라 하고 실패 행동은 덜 따라 하도록 학습한다. DPO(선호 쌍으로 정책을 직접 조정하는 방법)처럼 고정된 기준 정책 대비 차이를 쓰고, 성공 행동이 망가지거나 실패 행동을 과하게 누르지 않도록 비대칭 제약을 건다. 성공률이 낮은 과제를 더 자주 뽑고, EWC(Elastic Weight Consolidation: 이전 과제에 중요한 가중치가 크게 바뀌지 않게 막는 정규화)로 망각을 줄인다. ④ 정책 단독(standalone) 실행과 하네스+정책 혼합(hybrid) 실행을 둘 다 평가해 나아진 쪽만 다음 라운드로 넘긴다. 나아진 정책은 다음 라운드의 Code+Policy 경로에서 더 강한 동작 부품이 되고, 남은 실패가 다시 하네스 진화 방향을 정한다. 기본 정책으로는 π0.5와 FastWAM(미래 영상과 행동을 함께 예측하는 월드 액션 모델)을 썼다. LIBERO-PRO(물체 위치·과제를 바꾼 LIBERO 변형)에서 8라운드 동안 사람 시연을 추가하지 않고 단독 성공률을 11.0%에서 84.1%로, 혼합 성공률을 30.4%에서 90.5%로 올렸다. 그동안 라운드당 API 비용은 430달러에서 99달러로 줄었다. 이후 PPO(강화학습 알고리즘)로 다듬으면 단독 94.8%, 혼합 96.8%다. 같은 벤치마크에서 하네스만 키우는 ASPIRE(8개 설정 평균 61.4%)를 크게 앞서고, 혼합 실행은 EmbodiedRSI(86.8%)도 넘는다. RoboTwin C2R(깨끗한 시연으로 배운 양팔 과제 50개를 무작위 장면으로 옮기는 설정)에서는 단독 성공률을 46.0%에서 77.5%로 올렸다. 자동 수집한 궤적 5천 개로, 무작위 장면 시연 2만 5천 개를 더 쓴 것과 같은 성능을 냈다. 하네스나 정책 한쪽만 키우는 변형보다 공동 진화가 일관되게 낫다. ALOHA 로봇에서 키운 하네스를 양팔 ARX-X5나 양팔 Franka로 그대로 옮겨도 성능이 조금만 떨어졌다. 실제 Unitree G1-D 휴머노이드의 양팔 과제 4종에서는 자동 수집 시연 120개로 학습한 정책이 85.0%를 냈다. 사람 원격조작 시연 200개로 학습한 π0.5(80.0%)보다 높고, 혼합 실행은 95.0%였다. 코드와 모델을 공개할 예정이다.",
+          "tags": [
+            "Agentic Robotics",
+            "Self-Improvement",
+            "Harness-Policy Co-Evolution",
+            "Preference Distillation",
+            "Coding Agent"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.34675",
+          "extra_url": "https://kaiknower.github.io/RoboEvo2/",
+          "date": "2026-11-25",
+          "reason": "좋아요를 누른 ENPIRE(2606.19980)와 ASPIRE(Aspire)는 코딩 에이전트가 실패를 보고 스킬과 정책을 고치는 자기개선 계열이다. 이 논문은 ASPIRE를 LIBERO-PRO에서 직접 비교 대상으로 삼아(8개 설정 평균 61.4% 대 84.1~90.5%), '하네스만 키우면 새로 얻은 능력이 정책에 남지 않는다'는 한계를 짚는다. 좋아요한 Harness VLA(2607.08448)와 GaP(2607.05369)는 고정된 정책 위에서 하네스를 다듬었다. RoboEvo²는 하네스가 찾은 수정을 다시 VLA 가중치로 증류해 에이전트 호출 비용을 라운드마다 줄인다. pool의 X-Harness(2611.34778)가 정리한 '회귀 검사를 붙인 하네스 진화'에 정책 학습 쪽 고리를 더한 셈이다. 실패를 행동 수정으로 바꿔 학습하는 점은 보유 2607.27782(RedFlow)와, 망각 억제는 보유 2608.19589(OrthoSkillVLA)와 비교해 읽기 좋다. 보유 2607.21725(오케스트레이션 격차)와 같은 LIBERO-PRO 결과라 수치를 바로 맞대 볼 수 있다. 오늘 관련 논문으로 함께 추천한 GRAPE(2411.19309)가 CPD의 바탕인 '같은 시작 상태의 성공·실패 궤적 쌍으로 하는 선호 학습'의 원형이다.",
+          "rec_date": "2026-11-30"
+        },
+        {
+          "id": "2611.34449",
+          "title": "HoloBrain-0.5 Technical Report",
+          "authors": "Xuewu Lin, Jiahao Wang, Jiawei Li, Mengdi Li, Zhengmao Sun, Yiwei Jin, Hongyu Xie, Zhengyang Feng 외 5인 · Horizon Robotics HoloBrain 팀",
+          "summary_ko": "Horizon Robotics가 공개한 교차 로봇(cross-embodiment: 형태가 다른 여러 로봇을 한 모델로 다루는 것) VLA 모델 계열의 기술 보고서다. 로봇 데이터는 겉모습과 과제뿐 아니라 관절 수, 관절 구조, 카메라 배치, 행동 표기 규칙까지 다르다. 특히 로봇 설명 파일인 URDF(Unified Robot Description Format: 링크와 관절의 연결과 좌표계를 적은 표준 파일)마다 좌표축을 제각각 잡아서, 같은 행동 값이 로봇마다 다른 물리적 의미를 갖는다. 전작 HoloBrain-0는 관절 중심 구조와 순기구학(FK: 관절 각도로 각 링크의 3D 위치·자세를 계산하는 것) 특징으로 이를 일부 풀었다. HoloBrain-0.5는 'URDF 표준화'를 더한다. 모든 회전 관절은 자기 z축을 중심으로 돌고 직선 관절은 +z 방향으로 움직이도록 좌표계를 다시 잡는다. 도구 끝점(TCP: tool center point, 그리퍼 손끝 사이 중심) 좌표계도 바깥쪽을 향하도록 통일한다. 물리적 형상과 기록된 관절 궤적은 그대로 유지되도록 보정 변환을 함께 넣는다. 그 결과 관절이 몇 개든 '이 관절의 6자유도 자세'가 모든 로봇에서 같은 기하학적 의미를 갖는다. 정책은 언어 지시, 카메라 영상, 로봇 상태에 더해 표준화한 URDF와 카메라 보정값(카메라 내부 파라미터와 로봇 기준 위치)을 입력으로 받는다. 관절 그래프에서 두 노드가 몇 단계 떨어져 있는지(홉 거리)를 주의(attention) 계산에 반영한다. 모델은 두 가지다. Continuous는 확산(diffusion: 잡음에서 시작해 점차 다듬어 행동을 생성하는 방식)으로 행동 묶음(action chunk)을 만든다. Discrete는 먼저 행동 궤적을 토큰으로 압축하는 토크나이저를 학습한다. 관절 그래프 위에 정보를 모으는 '가상 관절' 노드를 배치하고, 잔차 FSQ로 코드를 만든다(FSQ: finite scalar quantization, 각 차원을 정해진 몇 단계 값으로 반올림하는 양자화이며, '잔차'는 남은 오차에 이를 여러 번 반복 적용한다는 뜻이다). 그다음 VLA가 이 코드를 지연 자기회귀(여러 축의 토큰을 시차를 두고 차례로 예측하는 방식)로 생성한다. 토큰 알파벳이 고정돼 있어 관절 수가 달라도 모든 로봇이 같은 출력 공간을 쓴다. 백본 언어모델은 Qwen3.5-2B다. 이미지·언어·관절-시간 주의를 순서대로가 아니라 병렬로 계산해, 정책이 고유감각(로봇 자신의 관절 상태)에 과의존하고 영상에 덜 반응하던 문제를 줄였다. 사전학습 데이터는 실제 로봇 5,704시간, 시뮬레이션 3,470시간, 사람 손 조작 832시간으로 총 1만 시간이며 15개 로봇 범주를 포함한다. 사람 손 데이터는 3D 손 관절 추적으로 그리퍼에 대응하는 추상화를 만들어 같은 행동 표현에 넣었다. 카메라 보정값이 없는 공개 데이터는 수작업 대응점 표시와 번들 조정(bundle adjustment: 여러 시점의 카메라 파라미터와 3D 점 위치를 함께 최적화하는 방법)으로 복원했다. 시뮬레이션 6개 설정에서 Discrete가 더 빨리 수렴하고 평균 성공률도 높았다(56.77% 대 49.71%). 실제 로봇 7개 과제에서는 과제별 추가 학습 없이 평균 진행 점수 87.76%를 냈다. 추가 학습(post-training) 뒤에는 Continuous가 7개 과제(94.52% 대 86.25%)와 양팔 11개 과제(79.07% 대 69.41%)에서 π0.5를 앞섰다. Piper 팔에서 배운 과제 5개를 Piper-X 팔로 추가 학습 없이 옮겨 평균 63.28%를 냈다. 사전학습에 없던 Unitree G1 휴머노이드도 적은 시연으로 추가 학습하면 세 과제 평균 70.24%로, π0.5의 11.00%를 크게 앞섰다. 모델 코드(HoloBrain)와 URDF 표준화 도구(UniURDF)를 공개했다.",
+          "tags": [
+            "VLA",
+            "Cross-Embodiment",
+            "Foundation Model",
+            "URDF Standardization",
+            "Action Tokenization"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.34449",
+          "extra_url": "https://github.com/HorizonRobotics/HoloBrain",
+          "date": "2026-11-25",
+          "reason": "좋아요를 누른 Xiaomi-Robotics-1(2607.15330)처럼 대규모 데이터로 VLA 기반 모델을 사전학습하고 π0.5와 정면으로 비교한 산업계 기술 보고서다. 차이는 데이터 규모보다 '로봇마다 다른 좌표 규칙을 어떻게 지울 것인가'에 집중한다는 점이다. 보유 2608.26058(카메라 중심 행동 기하 사전학습)은 카메라 좌표로 행동 공간을 통일했다. HoloBrain-0.5는 표준화한 URDF의 관절 그래프와 카메라 보정값을 함께 넣어 통일한다. 보유 2609.02546(ZETA)이 통제 실험으로 따진 제로샷 교차 로봇 전이를 Piper→Piper-X 실험으로 보여 준다. Discrete 변형의 잔차 FSQ 행동 토크나이저는 보유 2501.09747(FAST)의 DCT·BPE 토큰화와 다른 길이라 비교해 볼 만하다. 관절 그래프 홉 거리를 주의에 넣는 구조는 pool의 OmniAct(2611.33158)·GET-Zero(2407.15002)와 같은 계보이고, 오늘 관련 논문으로 추천한 MetaMorph(2203.11931)가 그 출발점이다. 사람 손 데이터 832시간을 그리퍼 추상화로 같은 행동 공간에 넣은 방식은 보유 2608.02580(Ego2Robot) 같은 사람 영상 활용 연구와 대비된다.",
+          "rec_date": "2026-11-30"
+        },
+        {
+          "id": "2611.34422",
+          "title": "Can Visual World Models See Force?",
+          "authors": "Felix Tristram, Benjamin D. Killeen, Nassir Navab · TUM · Munich Center for Machine Learning",
+          "summary_ko": "월드 모델(장면이 어떻게 변할지 예측하는 모델)과 VLA 같은 로봇 기반 모델의 내부 표현에 '접촉 힘' 정보가 들어 있는지 실측한 탐침(probing) 연구다. 조작의 성패는 눈에 보이는 궤적만이 아니라 보이지 않는 힘에도 달려 있다. 예컨대 냉장고 문과 찬장 문은 비슷하게 움직이지만 필요한 힘이 다르다. 사람은 겉모습만 보고도 물체 무게를 짐작해 드는 힘을 조절하는데, 시각 모델도 그런 사전지식을 배웠는지를 묻는다. 저자들은 힘 인지를 세 능력으로 나눴다. (1) 언제 접촉 힘이 걸리는지 감지하기, (2) 접촉 동안 힘이 어떻게 변하는지 추적하기, (3) 힘이 얼마나 큰지 복원하기다. 방법은 단순하다. 모델 가중치는 고정한 채 중간 층 특징을 뽑는다. 토큰마다 같은 선형 변환으로 점수를 매기고 그중 최대값을 고르는 아주 작은 판독기(probe)만 학습해, 각 시간 구간의 힘 크기(뉴턴)를 맞히게 한다. 판독기가 이렇게 작으니, 힘을 읽어낼 수 있다면 그 정보는 원래 특징 안에 들어 있었다는 뜻이 된다. 영상과 힘 센서 값이 동기화된 Hoi! 데이터셋과 더 큰 로봇 데이터셋 RH20T로 13개 모델을 비교했다. 이미지·기하 인코더(DINOv3, VGGT), 자기지도 영상 인코더(V-JEPA 2.1, VideoMAEv2), 영상 생성 월드 모델(Wan 2.1, Cosmos-Predict2, Cosmos3, DreamZero), VLA(OpenVLA, π0, GR00T)가 포함된다. 같은 모델의 기본판과 로봇 데이터로 추가 학습한 판, 크기만 다른 판도 짝지어 비교했다. 결과는 다섯 가지다. ① 접촉 여부는 대부분의 모델이(단일 이미지 인코더조차) 잘 감지하지만, 힘의 크기는 거의 복원하지 못한다. 거의 모든 모델이 실제 힘 범위를 좁게 압축해 예측했고, Hoi!에서는 대부분이 '늘 평균 접촉 힘을 답하는 것'보다도 부정확했다. ② 예외는 V-JEPA다(가려진 부분을 픽셀이 아니라 특징 공간에서 예측하도록 학습한 영상 인코더). 힘 추적이 가장 좋고 접촉 힘의 변동을 가장 많이 설명했지만, 그래도 최대 17% 수준이다. 같은 영상을 보는 VideoMAEv2(픽셀을 복원하도록 학습)는 그러지 못했고, 140억 파라미터 월드 모델도 10억 파라미터 V-JEPA에 못 미쳤다. 즉 영상 입력이나 모델 크기로는 설명되지 않는다. ③ 월드 모델은 장면 변화를 예측하도록 학습했는데도 단일 이미지 인코더보다 나을 게 없었고, 모델 크기나 층 깊이와도 무관했다. ④ 로봇 데이터 추가 학습도 힘 인지를 믿을 만하게 높이지 못했다. 로봇 학습 모델 네 개 가운데 미래 영상과 행동을 함께 예측하는 DreamZero만 Hoi!에서 기반 모델보다 나았다. ⑤ VLA가 가장 약했다. 저자들의 해석은 두 가지다. 시연 동작은 보이는 것만으로 흉내 낼 수 있어 학습 신호가 힘을 요구하지 않는다. 또 시각 인코더가 언어와 정렬되도록 학습돼 접촉의 미묘한 단서보다 '무엇이 있는지'를 본다. 반대로 V-JEPA를 RH20T 힘 라벨로 LoRA 미세조정(원래 가중치는 두고 작은 저랭크 행렬만 추가 학습하는 방법)하면 힘 추적이 좋아지고, 재학습 없이 Hoi!에도 그대로 옮겨졌다. 직접적인 힘 지도학습이 해법이 될 수 있다는 뜻이다. 저자들은 힘을 기하·영상 품질·과제 성공률과 함께 평가해야 할 지표로 제안한다.",
+          "tags": [
+            "World Model",
+            "Force Awareness",
+            "Probing Study",
+            "Contact-Rich",
+            "V-JEPA"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.34422",
+          "extra_url": "",
+          "date": "2026-11-25",
+          "reason": "좋아요를 누른 FM-VLA(2607.18231)는 '영상만으로는 접촉 힘을 알 수 없으니 힘 기억을 따로 넣어야 한다'는 전제에서 출발했다. 이 논문은 그 전제를 13개 모델로 직접 검증한다. 보유한 π0(2410.24164)·OpenVLA(2406.09246)·GR00T N1(2503.14734) 계열과 Cosmos(2501.03575) 계열이 모두 실험 대상인데, VLA가 가장 약했다. 보유 2404.08471(V-JEPA)이 가장 낫다는 결과는 특징 공간 예측이 숨은 물리량을 더 잘 담는다는 근거다. 보유 2602.10098(VLA-JEPA)과 2607.29613(WCM)이 JEPA 계열 표현을 고른 이유와도 이어진다. 좋아요한 Xiaomi-Robotics-U0(2607.11643)처럼 월드 모델로 학습 데이터를 합성할 때, 생성 영상에 힘 정보가 거의 없다는 점은 짚어 둘 한계다. 보유 2608.01402(접촉 과제에서 VLA가 실패하는 이유), 2609.01596(Facet-0), 2607.22530(ViTacWorld)과 pool의 TacInno(2611.26405)가 힘·촉각 신호를 별도 입력으로 넣은 이유를 표현 수준에서 설명해 준다. 오늘 관련 논문으로 추천한 FACTR(2502.17432)는 '정책이 영상에 기대 힘을 무시한다'는 같은 문제를 학습 커리큘럼으로 푼다.",
+          "rec_date": "2026-11-30"
+        },
         {
           "id": "2611.34778",
           "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents (X-Harness)",
@@ -276,42 +330,6 @@
           "rec_date": "2026-11-21"
         },
         {
-          "id": "2611.24925",
-          "title": "Render the Robot, Generate the World: One Video World Model Across Embodiments (Doppel)",
-          "authors": "Yash Jangir, Karan Mirakhor, Renos Zabounidis, Muhammad Zubair Irshad, Sergey Zakharov, Yonatan Bisk, Homanga Bharadhwaj",
-          "summary_ko": "로봇이 어떤 행동을 했을 때 화면이 어떻게 바뀔지를 영상으로 예측하는 '비디오 세계 모델(video world model)'을 여러 몸체에 공통으로 쓰도록 만든 연구다. 기존 모델은 관절값 같은 숫자 행동만 받아서 '로봇 몸이 어떻게 움직일지'와 '그 결과 물체가 어떻게 반응할지'를 둘 다 스스로 알아내야 했다. Doppel은 몸의 움직임은 기하·기구학(로봇 링크 길이와 관절 구조)으로 이미 계산 가능하다는 점에 착안해, 앞으로의 로봇(또는 사람 손·몸) 자세를 카메라 시점에 맞춰 렌더링한 영상을 숫자 행동과 함께 조건으로 넣는다. 그러면 모델은 물체의 움직임과 접촉으로 인한 환경 변화 예측에만 집중할 수 있고, 렌더링된 몸 영상이 로봇 종류·행동 공간과 무관한 공통 시각 인터페이스가 된다. 카메라 외부 파라미터(extrinsics, 카메라의 위치·방향)가 없는 데이터셋은 카메라 자세를 복원해 렌더링을 정렬했다. 단일 팔·양팔·손재주 휴머노이드·사람 손과 몸까지 8개 몸체, 약 600시간 영상을 몸체 레이블 없이 하나의 백본으로 학습했고, 숫자 행동만 쓰는 기준선보다 영상 화질 지표 PSNR(최대 신호 대 잡음비, 높을수록 정답 영상과 가까움)이 분포 내 1.00dB·분포 밖 1.20dB 높았다. 8개 몸체를 모두 학습한 모델이 로봇 3종만 학습한 모델보다 6개 평가 중 4개에서 더 나았다.",
-          "tags": [
-            "World Model",
-            "Cross-Embodiment",
-            "Robot Rendering",
-            "Video Diffusion",
-            "Human Video"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.24925",
-          "extra_url": "https://doppelwm.github.io/",
-          "date": "2026-11-18",
-          "reason": "보유 논문 2607.22535(Robot-Factored World Models via Robot Rendering, URDF 렌더링·Cross-Embodiment)와 거의 같은 직관—'로봇 몸은 렌더링해서 넣고, 세계 모델은 환경 반응만 배우게 하자'—을 8개 몸체·600시간 규모로 키운 후속 격 연구라 직접 비교하기 좋다. 2608.29242(AnyWorld, 몸체 요인을 분리한 egocentric 세계 모델)가 '몸과 세계를 분해'하는 다른 방식이라 함께 읽으면 설계 선택지가 정리되고, 사람 손·몸 데이터를 같은 인터페이스로 섞는다는 점에서 2606.21406(사람 영상 동역학 모델 기반 자기개선)·2607.11643(Xiaomi-U0, 세계 파운데이션 모델 기반 데이터 합성)과도 연결된다. pool의 2611.14365(로봇 메타프레임 통합 잠재 인터페이스)와는 '몸체 공통 인터페이스를 렌더링 영상으로 둘지 잠재 프레임으로 둘지'의 대조가 된다.",
-          "rec_date": "2026-11-20"
-        },
-        {
-          "id": "2611.24836",
-          "title": "DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play",
-          "authors": "Akshay L Chandra, Iman Nematollahi, Lingyue Zhao, Daria Kulikova, Angela P. Schoellig, Fabien Despinoy, Abhinav Valada",
-          "summary_ko": "로봇 행동 레이블이 붙은 데이터가 부족하다는 문제를, 사람이 자유롭게 물건을 만지작거린 '플레이(play) 데이터'로 메우는 프레임워크다. 먼저 역동역학 모델(inverse dynamics model, 앞뒤 두 프레임의 차이로 어떤 행동이 있었는지 거꾸로 추정하는 모델)로 연속된 프레임에서 '잠재 행동(latent action, 실제 관절 명령 대신 영상 변화로부터 뽑은 압축된 행동 표현)'을 추론하고, 이를 이용해 행동 레이블 없이 세계 모델(world model, 행동을 넣으면 다음 상태를 예측하는 학습된 시뮬레이터)을 학습한다. 잠재 행동을 실제 로봇 명령으로 바꾸는 디코더는 로봇 플레이 데이터로 따로 학습한다. 기술(skill) 정책은 행동 레이블이 없는 사람 시연만으로 잠재 행동 공간에서 확산 정책(diffusion policy, 노이즈를 점점 걷어내며 행동을 생성하는 정책)으로 학습하고, 이후 세계 모델 안에서 상상 속 강화학습(RL in imagination, 실제 로봇 대신 세계 모델 롤아웃으로 시행착오를 하는 방식)으로 개선한다. CALVIN 벤치마크에서 사람 시연만으로 학습한 정책이 로봇 시연으로 학습한 기준선을 크게 앞섰고, 세계 모델 학습에 사람 플레이를 섞으면 같은 양의 로봇 플레이만 쓸 때보다 미세조정 후 정책이 더 강했다. 실물 로봇에서도 사람 시연 위주로 배운 기술이 상상 속 RL로 추가 향상됐다.",
-          "tags": [
-            "Latent Action",
-            "World Model",
-            "Human Video",
-            "Diffusion Policy",
-            "RL in Imagination"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.24836",
-          "extra_url": "https://diwali.cs.uni-freiburg.de",
-          "date": "2026-11-18",
-          "reason": "좋아요를 받은 보유 논문 2607.11397(WALA, 행동 레이블 시연+행동 없는 영상으로 실행 가능한 잠재 행동 학습)과 문제 설정이 같으면서, 잠재 행동을 정책 사전학습에만 쓰지 않고 '세계 모델 학습 → 상상 속 RL 개선'까지 이어 붙인 점이 다르다. 2410.11758(LAPA, 영상 기반 잠재 행동 사전학습)과 2607.09185(CD-LAM, 잠재 행동 조건 세계 모델)의 잠재 행동 세계 모델을 실제 정책 개선 루프에 연결했고, 2606.21406(사람 영상 동역학 모델로 로봇 자기개선)과는 '사람 데이터로 개선 신호를 만든다'는 목표를 공유한다. 상상 속 RL은 2301.04104(DreamerV3) 계열 방식이고, 사람 플레이 활용은 pool의 2302.12422(MimicPlay)와 바로 이어진다.",
-          "rec_date": "2026-11-20"
-        },
-        {
           "id": "2611.22356",
           "title": "SR-VLA: Stall-Reduced VLA Execution via Predicted-Input Lookahead and Selective KV Cache Repair",
           "authors": "Tao Zhang, Yi Zhong, Jinhao Ruan, Yipeng Gao, Linfeng Zhong, Youming Yang, Yuan Wang",
@@ -328,24 +346,6 @@
           "date": "2026-11-17",
           "reason": "가장 최근 등록된 보유 논문들(2609.18207 실시간 VLA용 RL, 2608.23831 추론 지연 속 행동 학습)이 모두 Inference Latency·Async Inference 태그를 달고 있어 지금 관심이 몰린 주제다. 2608.23831이 '지연 중에도 행동하도록 정책을 RL로 다시 학습'하는 접근이라면 SR-VLA는 정책을 얼려둔 채 '입력을 예측해 미리 계산하고 틀린 부분만 고친다'는 시스템 쪽 해법이라 정면 비교가 된다. KV 캐시를 재사용한다는 점에서 2607.14695(Reflex 스트리밍 추론, KV Cache 태그)·2608.27384(FlashVLA 스트리밍 행동 디코딩)와 같은 계열이고, 기준선이 보유 논문 2504.16054(π0.5)라 수치 해석도 쉽다. pool의 2611.14969(로봇 실행 제약 하 VLA 서빙)·2611.19709(플로우 매칭 세계 행동 모델의 잔차 재사용)와 묶어 '추론 비용을 숨기는 세 가지 방법'으로 읽을 만하다.",
           "rec_date": "2026-11-20"
-        },
-        {
-          "id": "2611.19822",
-          "title": "The Flip Test: Video World Models Fail to Learn the World State",
-          "authors": "Mi Luo, Lijun Yu, Adams Wei Yu, Ang Cao, Baochen Sun, Ming-Hsuan Yang, Nan Hua, Yuan Hao, Alex Dimakis, Ya Xu, Ed H. Chi, Xuezhi Wang, Yinxiao Liu",
-          "summary_ko": "영상 세계 모델(video world model, 현재 프레임과 행동을 받아 미래 영상을 생성하는 모델)이 정말 '세계 상태'를 추적하는지 반사실(counterfactual) 방식으로 캐묻는 평가 연구다. 아이디어는 단순하다. 현재 장면에 밀리미터 단위 변화만 주어 미래가 뒤집히는 경우(예: 상자가 책상 모서리 바로 앞에 놓였는지, 아슬아슬하게 넘어갔는지)를 만들면, 상태를 제대로 추적하는 모델은 예측도 함께 뒤집혀야 한다. 저자들은 시뮬레이션 10개·실제 25개 과제에서 초기 프레임 1,680장을 모아 시각적 최소 대조쌍, 미래가 바뀌는 곳에서만 예측이 바뀌는지 보는 대조군, 변화 지점을 좁히는 조밀 스윕의 3단계 난이도로 FlipTest를 구성했다. 평가한 11개 영상 세계 모델이 모두 실패했고 최고 모델조차 쌍 정확도 평균 18.3%로 무작위 추측 25%보다 낮았으며, 미래가 바뀌는 스텝과 바뀌지 않는 스텝에서 비슷한 빈도로 예측을 뒤집었다. 반면 비전-언어 모델은 경계 근처에서 S자 곡선에 가깝게 선택적으로 반응하고, 직접 측정을 수행하는 코딩 에이전트는 실제 경계를 거의 되찾아 — 결정적 정보는 프레임 안에 이미 있고 다음 프레임 예측이 '그럴듯한 픽셀 렌더링'을 넘어 인과적 상태를 식별해야 한다는 뜻이다.",
-          "tags": [
-            "World Model",
-            "Benchmark",
-            "Counterfactual",
-            "Video Generation",
-            "Evaluation"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.19822",
-          "extra_url": "https://flip-test.github.io/",
-          "date": "2026-11-15",
-          "reason": "컬렉션에 세계 모델 논문이 16편으로 두 번째로 많은데, 2501.03575(Cosmos)·2607.22535·2607.19343처럼 영상 확산 기반 세계 모델을 정책·플래너의 토대로 삼는 논문들이 전제하는 '미래 영상이 곧 물리 상태 예측'이라는 가정 자체를 반증한다. 좋아요를 누른 2606.10267(벤치마크 중심 실증 연구)과 보유 논문 2609.02546(통제된 비교 연구)·2607.19876(IDM-free 세계 모델 벤치마크)처럼 사용자가 선호하는 '설계 주장보다 측정으로 깎아내리는' 유형이고, 2608.16885·2607.27599(상상 속 탐색으로 테스트 시점 계산을 쓰는 방식)이 왜 긴 호라이즌에서 무너지는지에 대한 설명을 제공한다. 같은 날 pool에 들어온 2611.17775(LASR, 잠재가 행동에 실제로 접지됐는지 재는 지표)와 묶어 읽으면 세계 모델 평가 지표 비판의 짝이 된다.",
-          "rec_date": "2026-11-19"
         }
       ]
     },
@@ -353,6 +353,60 @@
       "key": "related",
       "label": "관련 논문",
       "items": [
+        {
+          "id": "2411.19309",
+          "title": "GRAPE: Generalizing Robot Policy via Preference Alignment",
+          "authors": "Zijian Zhang, Kaiyuan Zheng, Zhaorun Chen, Joel Jang, Yi Li, Siwei Han, Chaoqi Wang, Mingyu Ding, Dieter Fox, Huaxiu Yao · UNC Chapel Hill · University of Washington · University of Chicago",
+          "summary_ko": "VLA가 성공한 시연만 따라 하는 행동 복제(behavior cloning)로 학습되면 실패 패턴을 배우지 못해 새 과제와 환경에 약하다. GRAPE는 이 문제를 선호 정렬(preference alignment)로 푼다. 선호 정렬은 LLM에서 '더 나은 답과 못한 답'의 쌍으로 모델을 조정하는 방법인데, 이를 로봇 궤적 단위로 옮겼다. 핵심 손실은 TPO(Trajectory-wise Preference Optimization)다. 같은 시작 상태에서 나온 선호 궤적과 비선호 궤적을 짝짓는다. 그리고 DPO(Direct Preference Optimization: 별도 보상 모델 없이 선호 쌍에서 바로 정책을 조정하는 방법)처럼, 기준 정책 대비 선호 궤적의 확률은 높이고 비선호 궤적의 확률은 낮춘다. 궤적의 확률은 각 단계 상태-행동 확률의 곱으로 분해되므로, VLA가 수집한 단계별 롤아웃만으로 계산할 수 있다. 선호 순위는 사람이 매기지 않는다. 먼저 대형 VLM이 과제를 시간 단계(예: 당근 집기→접시로 옮기기→내려놓기)로 나누고 단계별 핵심 공간 지점(keypoint)을 찾는다. 그다음 사용자가 정한 목표(과제 완수·안전·효율)에 맞춰 단계별 비용 함수를 VLM이 생성한다. 기본 VLA로 여러 궤적을 뽑고, 이 다단계 비용·정책 자신의 확률(자기 평가)·성공 여부를 합친 점수로 순위를 매겨 선호 쌍을 만든다. 이 '궤적 뽑기→순위 매기기→TPO 학습'을 여러 번 반복한다(반복 선호 최적화). OpenVLA를 기반으로 Simpler-Env·LIBERO 시뮬레이션과 실제 로봇에서 평가했다. 같은 데이터로 미세조정한 최신 VLA들보다 학습 분포 안 과제에서 51.79%, 처음 보는 과제에서 58.20% 높은 성공률을 냈다(논문 초록의 수치). 정렬 목표를 바꾸면 안전 목표로는 충돌률을 37.44%, 효율 목표로는 실행 단계 수를 11.15% 줄일 수 있다. 코드·모델·데이터를 공개했다.",
+          "tags": [
+            "VLA",
+            "Preference Alignment",
+            "DPO",
+            "Failure Learning",
+            "Generalization"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2411.19309",
+          "extra_url": "https://grape-vla.github.io/",
+          "date": "2024-11-28",
+          "reason": "오늘 새 논문으로 추천한 RoboEvo²(2611.34675)의 반사실 선호 증류(CPD)는 같은 시작 상태에서 나온 성공·실패 행동을 짝지어 기준 정책 대비 선호를 학습한다. VLA에 이런 궤적 단위 선호 학습을 본격적으로 적용한 대표작이 GRAPE다. 좋아요를 누른 ENPIRE(2606.19980)가 실패에서 배우는 자기개선을 실제 로봇 강화학습으로 풀었다면, GRAPE는 보상을 직접 설계하지 않고 선호 쌍만으로 같은 목표에 접근한다. VLM이 과제를 단계로 나누고 비용 함수를 생성하는 방식은 보유 2209.07753(Code as Policies)의 'VLM이 코드를 쓴다'는 발상을 보상 쪽으로 돌린 것이다. 보유 2607.27782(RedFlow: 실패를 행동 수정으로 바꾸는 flow VLA 오프라인 RL)와 pool의 πRL(2510.25889)·π*0.6 RECAP(2511.14759)과 함께 보면, VLA를 성공 시연 너머로 개선하는 세 갈래(선호 학습·오프라인 RL·온라인 RL)를 비교할 수 있다.",
+          "rec_date": "2026-11-30"
+        },
+        {
+          "id": "2502.17432",
+          "title": "FACTR: Force-Attending Curriculum Training for Contact-Rich Policy Learning",
+          "authors": "Jason Jingzhou Liu, Yulong Li, Kenneth Shaw, Tony Tao, Ruslan Salakhutdinov, Deepak Pathak · Carnegie Mellon University",
+          "summary_ko": "로봇 팔에서 쉽게 얻을 수 있는 힘 정보(관절에 걸리는 외력 토크)를 데이터 수집과 정책 학습 모두에 제대로 쓰게 하는 연구다. 두 부분으로 이뤄진다. 첫째는 저가형 양방향 원격조작 장치다. 사람이 잡는 리더 팔과 실제 작업을 하는 팔로워 팔을 잇는 방식(leader-follower)인데, 팔로워가 받는 외력을 리더 팔의 모터로 되돌려 사람이 손으로 느끼게 한다(force feedback). 중력 보상과 여유 자유도 처리도 넣었다. 힘 피드백이 없는 장치보다 과제 완수율이 64.7% 높고 완료 시간은 37.4% 짧았다. 둘째가 핵심인 FACTR(힘 주의 커리큘럼 학습)다. 영상과 힘을 함께 입력하는 트랜스포머 정책을 그냥 학습시키면, 정보가 풍부한 영상에 과적합해 힘 입력을 무시하는 경향이 있다. FACTR는 학습 초반에는 영상 입력을 강하게 흐리거나(가우시안 블러) 해상도를 낮추고, 학습이 진행될수록 흐림을 줄여 원래 영상으로 되돌린다. 그러면 정책이 초반에 힘 입력에 기대는 법을 먼저 익히고, 나중에 영상과 힘 사이의 균형을 맞추게 된다. 이 직관을 단순화한 상황에서 신경 탄젠트 커널(NTK: 넓은 신경망의 학습 과정을 커널 방법으로 근사하는 이론 도구)로 분석해 뒷받침했다. 픽셀 공간과 잠재 공간 양쪽에서 여러 흐림 연산과 스케줄을 시험했다. Franka 팔로 네 가지 접촉 과제를 평가했다. 양팔로 상자를 들어 균형 잡기, 물체를 고정물 모서리에 대고 밀어 세우기(non-prehensile pivot: 잡지 않고 밀어서 돌리기), 무른 과일 집어 옮기기, 반죽을 밀어 원통 만들기다. 힘을 입력으로 넣되 커리큘럼 없이 학습한 정책보다, 처음 보는 모양·질감의 물체에서 성공률을 평균 40% 넘게 높였다. 코드와 하드웨어 제작 안내를 공개했다.",
+          "tags": [
+            "Contact-Rich",
+            "Force/Torque",
+            "Curriculum Learning",
+            "Teleoperation",
+            "Imitation Learning"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2502.17432",
+          "extra_url": "https://jasonjzliu.com/factr/",
+          "date": "2025-02-24",
+          "reason": "좋아요를 누른 FM-VLA(2607.18231)는 힘 신호를 기억 형태로 VLA에 넣었다. 그런데 힘을 입력에 넣기만 하면 정책이 정보가 풍부한 영상에 기대 힘을 무시하는 문제가 있다. FACTR는 이를 정면으로 다룬 대표작으로, 학습 초반에 영상을 흐려 힘으로 주의를 돌리는 간단한 커리큘럼을 제안했다. 오늘 새 논문으로 추천한 'Can Visual World Models See Force?'(2611.34422)는 시각 표현이 힘의 크기를 거의 담지 못한다는 것을 보였다. 두 논문은 문제(표현에 힘 정보가 없다)와 처방(힘 입력을 쓰도록 강제한다)으로 짝을 이룬다. 보유 2608.01402(접촉 과제에서 VLA 실패 분석)·2607.28596(FA-RDP)·2609.01596(Facet-0), pool의 Reactive Diffusion Policy(2503.02881)·Adaptive Compliance Policy(2410.09309)와 같은 접촉 과제 계열이다. 힘 피드백 원격조작 장치는 데이터 수집 쪽 해법으로 따로 볼 만하다.",
+          "rec_date": "2026-11-30"
+        },
+        {
+          "id": "2203.11931",
+          "title": "MetaMorph: Learning Universal Controllers with Transformers",
+          "authors": "Agrim Gupta, Linxi Fan, Surya Ganguli, Li Fei-Fei · Stanford University",
+          "summary_ko": "로봇 몸의 형태(morphology) 자체를 트랜스포머의 입력 모달리티로 넣어, 서로 다른 수많은 몸에 쓸 수 있는 '범용 제어기' 하나를 학습한 연구다(ICLR 2022). 배경은 모듈형 로봇이다. 몸통에 팔다리(limb) 부품을 조합하면 형태를 무수히 만들 수 있는데, 형태마다 제어기를 따로 학습하는 것은 비현실적이다. MetaMorph는 로봇의 각 팔다리 부품을 하나의 토큰으로 본다. 토큰에는 그 부품의 고유감각 정보(관절 각도·속도 등)와 함께 형태 정보(부품의 크기·방향·밀도, 관절의 축·운동 범위·기어비 등)가 들어간다. 몸 구조 트리를 일정한 순서로 펼쳐 토큰 열을 만들고, 트랜스포머가 토큰끼리 주의(attention)를 주고받은 뒤 각 토큰에서 해당 부품 관절의 토크를 출력한다. 그래서 부품 수가 달라도 같은 네트워크가 그대로 작동한다. 학습은 UNIMAL 설계 공간(진화 알고리즘으로 만든 다양한 모듈형 몸들)의 형태 약 100종에 대해 강화학습(PPO)으로 동시에 한다. 평지, 울퉁불퉁한 지형, 장애물 지형에서의 이동 과제를 썼다. 학습한 범용 정책은 처음 보는 형태에도 추가 학습 없이(zero-shot) 작동했고, 형태·관절·동역학 값을 조합적으로 바꾼 경우에도 일반화했다. 또 완전히 새로운 형태나 과제(경사로, 물체 다루기 등)로 미세조정할 때 처음부터 학습하는 것보다 훨씬 적은 데이터로 성능에 도달했다. '로봇 형태는 트랜스포머가 조건으로 받을 수 있는 또 하나의 모달리티일 뿐'이라는 이 아이디어가 이후 몸 구조를 입력으로 받는 교차 로봇 정책들의 출발점이 됐다.",
+          "tags": [
+            "Cross-Embodiment",
+            "Morphology-Aware Policy",
+            "Transformer",
+            "Zero-Shot",
+            "Reinforcement Learning"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2203.11931",
+          "extra_url": "https://github.com/agrimgupta92/metamorph",
+          "date": "2022-03-22",
+          "reason": "오늘 새 논문으로 추천한 HoloBrain-0.5(2611.34449)는 표준화한 URDF의 관절 그래프를 정책 입력으로 넣어 15종 로봇을 한 모델로 다룬다. '로봇 형태 자체를 트랜스포머가 조건으로 받는 입력으로 본다'는 발상의 출발점이 MetaMorph다. pool의 GET-Zero(2407.15002, 그래프 거리 주의 편향)와 OmniAct(2611.33158, 100만 종 로봇)가 이 계보를 조작 과제로 이어 왔다. MetaMorph→GET-Zero→OmniAct·HoloBrain-0.5 순으로 읽으면 '몸을 아는 정책'의 발전 흐름이 잡힌다. 보유 2310.08864(Open X-Embodiment)·2609.02546(ZETA)처럼 데이터를 섞거나 행동 공간을 맞추는 교차 로봇 접근과 대비되는 축이다. 공동 저자 Linxi Fan은 보유 2503.14734(GR00T N1)를 이끈 연구자이기도 하다.",
+          "rec_date": "2026-11-30"
+        },
         {
           "id": "2209.11302",
           "title": "ProgPrompt: Generating Situated Robot Task Plans using Large Language Models",
@@ -676,60 +730,6 @@
           "date": "2025-10-29",
           "reason": "Flow Matching은 컬렉션에서 VLA 다음으로 많은 태그(20편)인데, 보유한 플로우 매칭 VLA(2410.24164 π0, 2504.16054 π0.5)를 RL로 직접 미세조정하는 기반 기법이 없다. 보유 논문 2608.23831은 DSRL(정책 가중치는 두고 입력 노이즈만 RL로 조정)로 같은 문제를 우회하고, 2607.27782(RedFlow)는 오프라인 RL로 플로우 매칭 VLA를 교정하는데, πRL은 '로그 확률을 정면으로 계산해 가중치를 온라인 RL로 업데이트'하는 대조군이라 세 접근을 나란히 비교할 수 있다. 최근 등록된 2609.18207(실시간 VLA용 온라인 RL)이 다루는 '플로우 매칭 VLA를 온라인 RL로 고친다'는 흐름의 기반 기법으로 함께 읽기 좋다.",
           "rec_date": "2026-11-20"
-        },
-        {
-          "id": "2402.19432",
-          "title": "Pushing the Limits of Cross-Embodiment Learning for Manipulation and Navigation",
-          "authors": "Jonathan Yang, Catherine Glossop, Arjun Bhorkar, Dhruv Shah, Quan Vuong, Chelsea Finn, Dorsa Sadigh, Sergey Levine",
-          "summary_ko": "크로스-임바디먼트 학습(cross-embodiment learning, 서로 다른 몸체의 로봇 데이터를 함께 학습해 전이를 노리는 방식)에서 '학습에 섞는 로봇들이 얼마나 달라져도 여전히 양의 전이가 나오는가'를 끝까지 밀어붙인 연구다. 조작(manipulation)과 내비게이션(navigation)을 모두 '목표 도달(goal-reaching)' 하나의 문제로 통일해 놓고, 로봇 팔·쿼드콥터(드론)·4족 보행 로봇·이동 베이스를 단일 목표 조건 정책 하나로 제어한다. 내비게이션 데이터를 함께 학습(co-training)하면 손목 장착 카메라만 쓰는 목표 조건 조작의 강건성과 성능이 올라가고, 더 나아가 내비게이션 전용 데이터와 고정형 조작 전용 데이터만으로 학습한 정책이 한 번도 본 적 없는 새 몸체(이동 매니퓰레이터)에 제로샷으로 전이됐다.",
-          "tags": [
-            "Cross-Embodiment",
-            "Goal-Conditioned",
-            "Co-Training",
-            "Zero-Shot Transfer",
-            "Navigation"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2402.19432",
-          "extra_url": "",
-          "date": "2024-02-29",
-          "reason": "Cross-Embodiment는 컬렉션에서 18편이 달고 있는 핵심 태그인데, 보유 논문들(2310.08864 Open X-Embodiment, 2609.02546 제로샷 통제 연구, 2607.03570 통합 행동 공간, 2607.27549 행동 정렬 EE 트레이스)은 대부분 '로봇 팔끼리'의 전이를 다룬다. 이 논문은 드론·4족 보행까지 넣어 몸체 이질성의 상한을 실험적으로 그었기 때문에, 그 전이 결과들이 어디까지 일반화되는지 가늠하는 기준점이 된다. pool에 이미 있는 2408.11812(CrossFormer)·2409.20537(HPT, 이질적 프로프리오셉션 스케일링)과 함께 읽으면 '하나의 정책으로 몇 종류의 몸을 덮을 수 있나'라는 질문의 계보가 정리된다.",
-          "rec_date": "2026-11-19"
-        },
-        {
-          "id": "2302.12422",
-          "title": "MimicPlay: Long-Horizon Imitation Learning by Watching Human Play",
-          "authors": "Chen Wang, Linxi Fan, Jiankai Sun, Ruohan Zhang, Li Fei-Fei, Danfei Xu, Yuke Zhu, Anima Anandkumar",
-          "summary_ko": "값싼 사람 '놀이(play)' 데이터 — 사람이 맨손으로 환경을 자유롭게 조작하는 영상 — 에서 잠재 계획(latent plan)을 학습해 저수준 시각운동 제어기를 유도하는 계층적 모방학습 프레임워크다. 상위 계층은 사람 영상만 보고 '어디로 어떻게 움직여야 하는가'에 해당하는 잠재 계획을 뽑고, 하위 계층은 소량의 원격조작(teleoperation) 로봇 시연만으로 그 계획을 실제 관절 명령으로 옮긴다. 핵심은 비싼 로봇 시연 수집량을 줄이면서 긴 호라이즌 과제를 커버하는 것이다. 실제 로봇의 긴 호라이즌 조작 과제 14개에서 당시 최고 수준 모방학습 기법들을 성공률·일반화·외란 강건성 모두에서 앞섰다. CoRL 2023 oral.",
-          "tags": [
-            "Human Video",
-            "Hierarchical Policy",
-            "Latent Plan",
-            "Imitation Learning",
-            "Long-Horizon"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2302.12422",
-          "extra_url": "",
-          "date": "2023-02-24",
-          "reason": "컬렉션은 사람 영상으로 로봇 데이터 병목을 푸는 논문(2608.18948 영상 편집 데이터셋, 2608.02580 에고센트릭 리타게팅, 2608.26058 카메라 중심 사전학습, 2609.21948 사람 영상 + 포인트 클라우드)과 계층적 VLA(2608.16885, 2502.05485, 좋아요 2606.10267)를 각각 많이 모아놨는데, MimicPlay는 그 두 축이 처음 결합된 원류다. 즉 '사람 영상 → 잠재 계획 → 소량 로봇 시연으로 실행'이라는 지금의 표준 레시피가 어디서 왔는지 보여주고, pool의 2410.24221(EgoMimic)·2405.01527(Track2Act)과 비교하면 사람 영상을 계획으로 쓸 것인가 궤적으로 쓸 것인가의 분기를 읽을 수 있다.",
-          "rec_date": "2026-11-19"
-        },
-        {
-          "id": "2203.12601",
-          "title": "R3M: A Universal Visual Representation for Robot Manipulation",
-          "authors": "Suraj Nair, Aravind Rajeswaran, Vikash Kumar, Chelsea Finn, Abhinav Gupta",
-          "summary_ko": "사람의 1인칭 영상 대규모 데이터셋 Ego4D로 시각 표현을 사전학습해, 이후 로봇 정책 학습에서 '얼어붙은(frozen) 지각 모듈'로 그대로 꽂아 쓰는 방식을 제시한다. 학습 목적은 세 가지를 합친 것이다 — 시간 대조 학습(time-contrastive learning, 영상에서 시간상 가까운 프레임끼리 표현을 끌어당겨 진행 과정을 인코딩), 영상-언어 정렬, 그리고 표현을 희소하게 만드는 L1 페널티. 시뮬레이션 조작 과제 12개에서 처음부터 학습하는 것보다 성공률이 20%p 이상, CLIP·MoCo류 표현보다 10%p 이상 높았고, 실제 Franka Emika Panda 로봇이 어수선한 아파트 환경에서 시연 20개만으로 과제를 학습했다. CoRL 2022.",
-          "tags": [
-            "Visual Representation",
-            "Human Video",
-            "Frozen Backbone",
-            "Pre-training",
-            "Ego4D"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2203.12601",
-          "extra_url": "",
-          "date": "2022-03-23",
-          "reason": "보유 논문 2607.18236(DINOv2 밀집 특징을 얼어붙은 백본으로 쓰는 효율적 정책)과 2404.08471(V-JEPA, 얼어붙은 평가)이 쓰는 '백본은 고정하고 헤드만 학습한다'는 전략의 로보틱스 원조가 R3M이며, 당시 CLIP 대비 왜 로봇 전용 사전학습이 필요한지를 처음 수치로 보인 논문이다. 오늘 함께 추천한 2611.22077(ReLAP)이 얼어붙은 JEPA 특징 공간에서 잠재 행동을 학습하므로, R3M을 읽으면 '어떤 표현을 얼릴 것인가'라는 질문의 출발점과 현재 지점을 이어 볼 수 있다. 사람 영상(Ego4D)을 로봇 표현 학습에 쓴 최초 사례로서 2608.26058·2609.21948의 전제이기도 하다.",
-          "rec_date": "2026-11-19"
         }
       ]
     }
