@@ -1,10 +1,64 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "groups": [
     {
       "key": "new",
       "label": "새로 공개된 논문",
       "items": [
+        {
+          "id": "2611.37676",
+          "title": "Structuring Robotic Harnesses Through Adversarial and Collaborative Play (RALLY)",
+          "authors": "Hanjun Yoo, Kelvin Li, Kian Hosseinkhani, Kaito Suzuki, Youngwoon Lee, Ke Li, Trevor Darrell, Roei Herzig · UC Berkeley · Simon Fraser University · 서울대",
+          "summary_ko": "하네스(harness)는 대형 모델이 로봇의 인식·제어 도구를 호출하는 코드 정책(code policy: 로봇 동작을 코드로 적은 정책)을 쓰고, 실행해 보고, 실패를 보고 고치게 하는 소프트웨어 층이다. 많은 하네스는 정책을 한 번 다듬은 뒤 고정(frozen)해서, 실행할 때마다 모델을 다시 부르지 않고 재사용한다. 문제는 다듬는 과정이 원래 과제의 원래 장면에서만 이뤄진다는 점이다. 그래서 카메라 시점·물체 위치·배경이 바뀌거나 비슷한 다른 과제가 오면, 배포 단계에 가서야 실패가 드러난다. RALLY(Refinement through Adversarial and coLLaborative plaY)는 기존 하네스를 고치지 않고 '코치' 역할의 에이전트를 하나 더 붙인다. 기존 하네스를 Bob, 새 에이전트를 Alice라 부른다. 한쪽이 과제를 내고 다른 쪽이 푸는 비대칭 셀프플레이 연구의 이름 관례와 같다. Alice는 Bob의 정책 코드와 실행 기록(어떤 도구를 어떤 입력으로 불렀고 무엇이 돌아왔는지)을 직접 읽는다. 신경망 정책이라면 행동만 보고 약점을 추측해야 하지만, 코드 정책은 '왜 그렇게 움직였는지'가 코드에 그대로 적혀 있다는 점을 이용한 것이다. 예를 들어 정책이 물체 위치를 시작할 때 한 번만 찾는다면, Alice는 실행 도중 물체를 옮기는 장면을 만든다. Alice는 두 역할을 맡는다. ① 적대적(adversarial) Alice는 과제의 성공 조건은 그대로 두고 장면만 바꿔(카메라 시점, 물체 위치, 실행 중 물체 이동 등) 현재 정책을 깨뜨리려 한다. ② 협력적(cooperative) Alice는 하위 단계(찾기·잡기·옮기기·놓기)를 공유하는 관련 과제(다른 물체 옮기기 등)를 내고, Bob이 같은 정책 하나를 넓혀 풀게 한다. 이때 고칠 코드가 가장 적을 것 같은 실패 과제부터 고른다. 한 사이클에서 Alice는 후보 장면·과제를 만들어 현재 정책으로 돌려 보고, 실패한 것 하나를 골라 Bob에게 넘긴다. Bob이 고친 정책은 그 제안에서 성공률이 오르고, 이전에 쌓인 어떤 장면에서도 성공률이 떨어지지 않을 때만 채택된다(회귀 방지). Alice는 가중치를 학습하지 않는다. 대신 이전 제안이 실제로 얼마나 개선을 낳았는지를 점수로 매겨 프롬프트에 넣고, 다음 선택에 반영한다. 저자들은 정책을 명시적 if-else 판단으로 쓰는 하네스 RALLY-Bob도 함께 제안했다. 예를 들어 '들어 올린 뒤 병이 올라왔는지 확인하고, 아니면 그리퍼를 열고 물러나 다른 깊이로 다시 잡는다' 같은 판단이 코드에 드러나 있어 Alice가 겨냥하기 쉽다. 모든 정책은 LIBERO 시뮬레이션의 원래 장면에서만 다듬었다. 평가는 장면을 교란한 LIBERO-Pro·LIBERO-Plus·LIBERO-MAX(실행 도중 장면이 바뀌는 Dynamic 설정 포함)에서 했다. 적대적 Alice는 종합 성공률을 ASPIRE 60.7%→80.6%(+19.9%p), RHO(다중 파일 코드 저장소를 탐색하며 정책을 다듬는 하네스) 47.6%→62.6%, GaP(인식·행동 노드 그래프로 정책을 짜는 하네스) 47.0%→60.7%, RALLY-Bob 65.5%→83.2%로 올렸다. 협력적 Alice를 쓰면 한 과제에서 다듬은 정책을 같은 묶음의 나머지 9개 과제에 적용했을 때의 성공률이 크게 올랐다(네 하네스·네 묶음 평균 11.7%→62.8%). 무작위 장면 제안, 코드 없이 실행 기록만 보는 Alice, 기존 환경 설계 기법(SFL, Eurekaverse), 커리큘럼 기법(TSCL, OMNI-EPIC)보다 모두 크게 나았다. Sonnet 5.5에 RALLY를 붙이면 프런티어 모델 Fable 5.2 단독보다 강건했다(종합 82.6% 대 71.1%). 비용은 과제당 7.62달러로 Fable 5.2(22.82달러)의 약 3분의 1이었다. 시뮬레이션에서만 다듬은 정책을 실제 Franka 팔에 그대로 옮겨도, 처음 보는 과제 4종에서 92.5% 성공했다. 같은 시험에서 하네스 단독 정책은 모두 실패했다.",
+          "tags": [
+            "Agentic Robotics",
+            "Code as Policy",
+            "Harness",
+            "Adversarial Curriculum",
+            "Robustness"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.37676",
+          "extra_url": "https://rally-robot.github.io/",
+          "date": "2026-11-27",
+          "reason": "좋아요를 누른 ASPIRE(Aspire)와 GaP(2607.05369)가 이 논문에서 그대로 Bob으로 쓰였다. Alice를 붙이자 LIBERO 교란 벤치마크 종합 성공률이 각각 +19.9%p, +13.7%p 올랐다. 두 하네스의 강점인 '코드 정책을 스스로 다듬는 능력'이 원래 장면에 과적합된다는 한계를 정면으로 다루고, 하네스를 고치지 않는 해법을 낸다. 좋아요한 Harness VLA(2607.08448)와 오케스트레이션 연구(2606.10267)가 '고정된 부품을 어떻게 엮을지'를 봤다면, RALLY는 '엮은 결과를 어떤 시험으로 단련할지'를 본다. pool의 RoboEvo²(2611.34675)도 ASPIRE를 LIBERO-PRO에서 비교했다. 그래서 고친 내용을 정책 가중치로 증류하는 방식(RoboEvo²)과 코드만 단련하는 방식(RALLY)을 수치로 맞대 볼 수 있다. pool의 X-Harness(2611.34778)가 하네스 설계 요소를 대규모로 실측했다면, RALLY는 '평가 장면을 누가 고르는가'라는 빠진 축을 채운다. 보유 2607.21725(오케스트레이션 격차)와 pool의 LIBERO-Plus(2510.13626)가 같은 교란 벤치마크 계열이다. 오늘 관련 논문으로 함께 추천한 비대칭 셀프플레이(2101.04882)가 'Alice가 과제를 내고 Bob이 푸는' 구조의 원형이다.",
+          "rec_date": "2026-12-01"
+        },
+        {
+          "id": "2611.31822",
+          "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+          "authors": "Galaxea Team (Tianyuan Yuan, Baijun Ye, Shicheng Cao, Xing Nie, Xiaopeng Yu, Zijie Zhao, Zibin Dong, Yicheng Liu 외) · PI Hang Zhao · Galaxea AI",
+          "summary_ko": "WAM(World Action Model: 사전학습된 영상 생성 모델을 바탕으로 미래 카메라 영상과 로봇 행동을 함께 예측하는 정책)을 실제 로봇에 쓸 때의 걸림돌 세 가지를 한꺼번에 푼 Galaxea의 차세대 범용 정책이다. 첫째, 대부분의 WAM은 행동을 내기 전에 매번 미래 영상을 생성해서 느리다. 둘째, 대부분의 정책은 최근 한두 프레임만 보므로 가려진 물체를 기억하거나 긴 과제의 진행 상황을 추적하지 못한다. 셋째, 공개된 WAM 사전학습 데이터는 규모가 작다. 첫째 문제는 같은 팀의 Fast-WAM이 이미 답을 냈다. 영상 예측은 학습 때 표현을 다듬는 역할만 하면 되고, 실행 때는 영상 생성을 건너뛰고 행동만 바로 뽑아도 성능이 거의 같다는 것이다. G0.7은 이 방식을 두 축으로 키웠다. ① 문맥 길이: 최대 5분 분량의 실제 카메라 관측을 깨끗한 영상 잠재값(latent: 영상 VAE가 압축한 표현)으로 KV 캐시에 담는다. KV 캐시는 이전 계산 결과를 저장해 두는 기억 장치이고, 슬라이딩 윈도우 방식이라 가장 오래된 것부터 밀려난다. 별도 기억 모듈은 없다. 대신 사전학습 단계부터 여러 행동 묶음(chunk)이 이어지는 긴 시퀀스를 자기회귀적으로(앞 구간을 보고 다음 구간을 예측하는 방식) 학습했다. 덕분에 영상 기반 문맥 내 학습(ICL: in-context learning, 가중치를 바꾸지 않고 입력에 넣은 예시만 보고 따라 하는 능력)이 된다. 사람이 과제를 하는 영상을 문맥 앞에 넣어 두면, 로봇이 그 규칙을 알아채고 이어서 수행한다. ② 데이터 규모: 자사 R1 Pro·R1 Lite 로봇의 원격조작 데이터에 DROID·RoboMIND·BridgeData를 더했다. 여기에 머리에 단 카메라로 찍은 사람 1인칭(egocentric) 작업 영상을 대량으로 넣었다. 사람 영상에서는 3D 손 자세를 뽑아, 손목의 6자유도 자세와 다섯 손가락 끝 위치를 행동으로 삼았다. 손목 좌표는 로봇 그리퍼 끝점의 좌표 규약에 맞췄다. 즉, 사람 손을 또 하나의 로봇처럼 취급했다. 로봇 데이터에는 에피소드 전체·하위 목표·몇 초 단위 동작의 3단계 언어 라벨을 붙여, 학습 구간마다 맞는 수준의 지시를 쓰게 했다. 학습 때는 표본마다 무작위로 주의 마스크(attention mask: 어떤 토큰이 어떤 토큰을 참조할지 정하는 규칙)를 바꿨다. 행동 토큰이 미래 영상을 참조하는 경우(IDM 모드: 먼저 상상하고 행동)와 과거·현재 관측만 보는 경우(Fast 모드)를 모두 익히게 한 것이다. 같은 가중치에서 두 모드의 점수는 네 평가 묶음 모두에서 비슷했다. 반면 Fast 모드는 RTX 5090 한 장에서 16스텝 행동 묶음당 60ms(FP8 기준)로, IDM 모드보다 7.6배 빨랐다. 그래서 실시간 청킹(RTC: real-time chunking, 현재 묶음을 실행하는 동안 다음 묶음을 미리 계산하는 기법)을 그대로 붙여 끊김 없이 움직인다. 시뮬레이션 5종 평균은 70.8점으로 OpenWAM(43.9), G0.5(39.2), π0.5(33.9)를 앞섰다. 기억이 필요한 RMBench에서는 86.2%였고, 한 프레임만 보는 기준 모델들은 12% 미만이었다. 과제별 추가 학습 없이 바로 투입한 집기·놓기에서는 R1 Pro 48%, R1 Lite 54%를 기록했다. 사람 영상을 뺀 버전은 R1 Lite에서 12%에 그쳤다. 사람 영상이 학습 분포 밖 일반화에 가장 크게 기여한 셈이다. ICL 과제는 두 가지다. 하나는 컵 아래 숨긴 물체를 섞은 뒤 찾아내는 야바위 게임이고, 다른 하나는 사람 시연 한 번을 보고 물건을 맞는 통에 분류하는 과제다. ICL 중간학습(사람-로봇 짝 시연으로 문맥 창을 늘리는 단계)까지 더하면 두 과제 평균이 분포 안 96.7%, 분포 밖 93.3%였다. 실제 로봇 과제 7종(상자 접기·레몬차 만들기·상품 포장 같은 몇 분짜리 작업 3종과 도구 사용 4종)의 평균 진행률은 86.9%로, G0.5(64.3%)와 π0.5(41.7%)보다 높았다.",
+          "tags": [
+            "World Model",
+            "WAM",
+            "Long Context",
+            "In-Context Learning",
+            "Human Video"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.31822",
+          "extra_url": "https://www.galaxea-ai.com/model-g07.html",
+          "date": "2026-11-24",
+          "reason": "보유 G0.5(2608.11739)의 후속작이다. G0.5가 추론과 행동을 하나의 자기회귀 스트림으로 묶은 VLA였다면, G0.7은 영상 생성 모델 기반 WAM으로 갈아타고 G0.5를 모든 평가에서 앞섰다. 보유 WAM 계열(FlowWAM 2607.13017, LingBot-VA 2.0 2607.08639)이 '미래 영상을 어떻게 예측하고 쓰느냐'를 다뤘다면, G0.7은 '실행 때는 예측하지 않아도 된다'는 쪽을 대규모로 확인한다. 보유 BadWAM(2607.15207)이 지적한 '상상은 맞는데 행동이 틀리는' 문제와 대비해 볼 만하다. 5분 문맥으로 사람 시연 영상을 보고 따라 하는 ICL은 가중치 갱신 없이 푸는 방식이다. 같은 목표를 보유 WAM-TTT(2607.06988)는 시험 시점에 사람 놀이 영상으로 모델을 조정해서, 보유 RoboTTT(2607.15275)는 문맥을 가중치에 압축해서 푼다. 60ms 추론과 실시간 청킹의 결합은 보유 FlashVLA(2608.27384)·Reflex(2607.14695)의 비동기 추론 계열과 이어진다. 사람 1인칭 영상의 손 자세를 행동으로 쓰는 방식은 보유 Ego2Robot(2608.02580)과 이어진다. 오늘 관련 논문으로 함께 추천한 Fast-WAM(2603.16666)이 이 모델의 바탕이다.",
+          "rec_date": "2026-12-01"
+        },
+        {
+          "id": "2611.37948",
+          "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+          "authors": "Yaobo Liang, Lin Luo, Chengtang Yao, Zhenhua Liu, Xi Chen 외 · Baining Guo, Jiaolong Yang · Microsoft Research Asia · 베이징대 · 칭화대 · 닝보 동방이공대(EIT)",
+          "summary_ko": "VLA(카메라 영상·언어 지시를 받아 로봇 행동을 직접 내는 모델) 연구는 갈수록 추론 단계, 계층 구조, 3D 기하 사전지식, 미래 영상 예측 같은 장치를 덧붙이는 쪽으로 가고 있다. CogACT2는 반대로 '단순한 구조에 감독 신호와 사전학습만 잘 주면 어디까지 가나'를 묻는다. 구조는 사전학습된 VLM(이미지와 글을 함께 이해하는 모델) RynnBrain1.1-2B에 행동 트랜스포머를 붙인 것이 전부이고, 전체 2.4B 파라미터다. VLM 마지막 층의 영상·언어 토큰을 요약하지 않고 모두 행동 토큰과 함께 처리한다. 이때 완전 자기주의(full self-attention: 모든 토큰이 서로를 참조)를 쓴다. 행동은 flow matching(잡음에서 출발해 정답 행동 쪽으로 조금씩 이동시키는 생성 방식)으로 묶음 단위로 만든다. 핵심은 데이터 쪽 세 가지다. ① 카메라 좌표 통일: 로봇마다 관절 구성이 다르므로 관절각은 쓰지 않는다. 대신 모든 행동을 기준 카메라(보통 머리 카메라) 좌표계에서 본 말단(EEF: end-effector, 그리퍼 끝)의 위치·회전으로 표현한다. 많은 공개 데이터셋에는 카메라 외부 파라미터(카메라가 로봇 기준 어디에 어떤 방향으로 있는지)가 없다. 그래서 3단계 보정 파이프라인을 만들었다. 먼저 영상에서 그리퍼 끝이나 팔의 특징점을 추적해 카메라 자세의 초기값을 잡는다. 다음으로 로봇 3D 모델(URDF)을 그린 실루엣이 실제 팔 마스크와 겹치도록, 카메라 자세·두 팔 기저 위치·영상과 로봇 상태 사이의 시간 어긋남을 함께 최적화한다. 끝으로 보정에 실패한 에피소드는 같은 세션의 믿을 만한 보정값을 가져와 다시 맞춘다. 이렇게 AgiBotWorld·RoboMIND·InternData·RoboCasa365 등 8개 출처의 시연 약 250만 에피소드(9,800시간)를 정리했다. ② ImageAct: 로봇 시연이 없는 정지 이미지 약 2,400만 장(물체 주석 7,800만 개)에 가상 로봇을 합성해 그려 넣는다. 그리고 깊이·3D 상자 같은 장면 기하를 써서 '왼쪽에서 다가가 집어 올려라' 같은 지시와 그에 맞는 카메라 좌표 궤적을 자동으로 만든다. 과제는 점 터치, 물체 기준 자세 잡기, 가상 집기·밀기·돌리기 등 7종이다. 로봇 7종과 초기 자세를 조합하면 이미지 한 장에서 많은 학습 표본이 나온다. 실제 접촉·동역학 정보가 없는 기하 감독이므로 로봇 시연을 대체하지는 않고 보완한다. ③ 사람 1인칭 영상의 손 동작(MANO 손 모델의 손가락 관절각)을 같은 행동 형식에 넣어 다지 손 제어를 익힌다. 또 학습 때 언어 입력을 무작위로 지우고, 추론 때 언어 CFG를 쓴다. CFG(classifier-free guidance)는 언어가 있을 때와 없을 때의 예측 차이를 키워 지시를 더 강하게 따르게 하는 기법이다. 결과는 LIBERO 99.4%, LIBERO-Plus 94.6%, LIBERO-Pro 63.2%로 세 비교 모두 1위였다. RoboTwin 2.0에서는 깨끗한 장면으로 학습해 무작위 장면에서 평가하는 설정에서 74.0%였다. 장면은 그대로 두고 지시만 바꿔 언어 이해를 재는 새 벤치마크 RoboTwin-Instr에서는 61.2%로, 다음 순위 VLAct를 3.7%p 앞섰다. RoboDojo에서는 19.1B짜리 VPP2에 뒤졌다. 실제 AGIBOT G1의 집기·양손 건네기·물 따르기 과제에서 π0.5 등 비교 모델보다 높았다. WUJI-1 다지 손 과제인 병뚜껑 따기(53.3%)와 카드 집기(60.0%)는 사전학습을 빼면 둘 다 0%였다. 절삭 실험에서 ImageAct는 RoboTwin-Instr 성공률을 51.7%에서 55.2%로 올렸다. 행동의 일부(약 2천 시간)를 로봇 좌표로 남겨 섞으면, 카메라 좌표로 통일했을 때보다 성능이 떨어졌다. 언어 CFG는 RoboTwin 무작위 장면 성공률을 70.7%에서 74.0%로 올렸다. 추론은 RTX 5090에서 행동 묶음당 93ms이고, 모델과 코드를 공개했다.",
+          "tags": [
+            "VLA",
+            "Cross-Embodiment",
+            "Pretraining",
+            "Flow Matching",
+            "Data Generation"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.37948",
+          "extra_url": "https://microsoft.github.io/CogACT2",
+          "date": "2026-11-27",
+          "reason": "보유 CogACT(2411.19650)의 후속작으로, 'VLM + 별도 행동 생성기'라는 뼈대를 유지한 채 데이터 감독만으로 성능을 끌어올렸다. VLM으로 보유 RynnBrain 1.1(2607.17977)을 그대로 썼다. 언어 이해 벤치마크에서는 보유 VLAct(2608.27550)를 직접 비교 대상으로 삼아 앞섰다. 행동을 카메라 좌표의 말단 자세로 통일하는 선택은 보유 UCAG-P(2608.26058: 카메라 중심 행동 기하 사전학습)와 같은 방향이다. 로봇 좌표를 섞는 방식의 예로 인용된 것이 보유 Qwen-RobotManip(2606.17846: 80차원 정규 상태-행동 표현)이다. 셋을 나란히 놓으면 '서로 다른 로봇의 데이터를 어떤 좌표로 맞출까'에 대한 답을 비교할 수 있다. 좋아요한 Xiaomi-Robotics-1(2607.15330)이 실제 궤적 10만 시간으로 규모를 키웠다면, CogACT2는 공개 데이터 정제와 정지 이미지 합성(ImageAct)으로 규모를 메운다. 보유 ZETA(2609.02546)의 cross-embodiment 전이 통제 실험과 함께 보면 좋다. 오늘 관련 논문으로 함께 추천한 X-VLA(2510.10274)는 CogACT2가 관련 연구로 꼽은 또 하나의 '단순 구조' cross-embodiment VLA다.",
+          "rec_date": "2026-12-01"
+        },
         {
           "id": "2611.34675",
           "title": "RoboEvo²: Recursive Robot Self-Improvement via Harness–Policy Co-Evolution",
@@ -276,42 +330,6 @@
           "rec_date": "2026-11-22"
         },
         {
-          "id": "2611.24940",
-          "title": "Z-sight: Unifying Vision-Language-Action and Latent World Modeling",
-          "authors": "Junjie Ye, Yiqi Zhao, Muchen Xu 외 · Gaurav S. Sukhatme, Jyotirmoy V. Deshmukh, Yue Wang, Yuliang Guo",
-          "summary_ko": "VLA(시각-언어-행동 모델: 카메라 영상과 언어 지시를 받아 로봇 행동을 출력하는 모델)가 '다음에 장면이 어떻게 보일지'를 함께 상상하며 행동을 내도록, VLA와 잠재 세계 모델(latent world model: 미래를 픽셀이 아니라 압축된 특징 벡터로 예측하는 모델)을 하나로 합친 연구다. 영상을 직접 생성하면서 행동도 함께 뽑는 세계 행동 모델(WAM, world action model)은 효과가 있지만, 비디오 생성기의 무거운 계산을 그대로 떠안는다. 픽셀 생성을 피한 기존 잠재 공간 방식은 미래 예측을 별도의 고정 인코더(학습 중 업데이트하지 않는 외부 영상 인코더)가 만든 특징에 맞추는 경우가 많았다. 그래서 VLM(시각-언어 모델)이 현재 장면을 보는 특징 공간과 미래 예측이 서로 따로 놀았다. Z-sight는 VLM이 현재 장면을 인식할 때 쓰는 바로 그 시각 토큰(이미지를 잘게 나눈 조각별 특징 벡터) 공간에서 미래를 예측한다. 구조는 VLM에 '예견 전문가(foresight expert, 미래 시각 토큰 담당)'와 '연속 행동 전문가(action expert, 실수값 행동 담당)'를 붙인 mixture-of-transformers(역할별로 가중치가 다른 트랜스포머 블록들이 어텐션으로 정보를 주고받는 구조)다. 추론 때는 미래 공간 토큰과 행동을 함께 디노이징(노이즈에서 시작해 점차 정답 쪽으로 다듬는 생성 방식)하며, 픽셀 복원이나 외부 인코더가 필요 없다. 사람 영상과 로봇 궤적으로 학습해 시뮬레이션 벤치마크 SIMPLE(실제 로봇 환경을 재현한 평가 세트)에서 81.9%로 가장 강한 기준선보다 9.6%p 높았다. Unitree G1 휴머노이드 실기 6개 과제에서는 평균 73.3%(기준선 대비 +20.0%p)를 기록했고, 행동 묶음(action chunk, 한 번에 예측하는 여러 스텝의 행동) 하나를 만드는 데 110ms가 걸렸다.",
-          "tags": [
-            "VLA",
-            "World Model",
-            "Latent Foresight",
-            "Mixture-of-Transformers",
-            "Humanoid"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.24940",
-          "extra_url": "https://junjieye.com/Z-sight/",
-          "date": "2026-11-18",
-          "reason": "보유 논문 2602.10098(VLA-JEPA)과 2607.04988(InternVLA-A1.5, 잠재 예견)은 '미래를 잠재 공간에서 예측해 VLA를 돕는다'는 같은 목표를 갖지만, 둘 다 미래 특징을 별도 타깃 인코더에 맞추는 쪽이다. Z-sight는 'VLM 자신의 시각 토큰 공간에서 바로 미래를 예측'한다는 점에서 이들과 정확히 대조된다. 영상을 직접 생성하는 WAM인 2607.13017(FlowWAM)·2607.19343(Masked Visual Actions)과는 '픽셀을 생성할지 말지'의 비용-성능 트레이드오프로 비교할 수 있다. VLM에 action expert를 붙이는 구조는 2410.24164(π0)·2503.14734(GR00T N1) 계열 설계를 잇는다. 오늘 함께 추천한 FLARE(2505.15659)가 Z-sight가 비판하는 '외부 인코더 특징에 맞추는 미래 잠재 정렬' 방식의 대표작이라, 둘을 나란히 읽으면 설계 차이가 선명해진다.",
-          "rec_date": "2026-11-21"
-        },
-        {
-          "id": "2611.26617",
-          "title": "One Prior, Two Dynamics: Repurposing Video Diffusion Transformers for Self-Supervised Latent Action Learning (O²LaF)",
-          "authors": "Yuxin Jiang, Wenqiang Sun, Jiaqi Li, Yuchao Gu, Lvmin Zhang, Ivor Tsang, Mike Zheng Shou",
-          "summary_ko": "행동 레이블이 없는 영상에서 '화면 변화를 일으킨 행동'을 스스로 찾아내는 잠재 행동 학습(latent action learning: 연속 프레임 사이의 변화를 설명하는 압축 코드를 행동 대용으로 학습하는 기법)을, 사전학습된 비디오 생성 모델 위에서 하자는 연구다. 기존 잠재 행동 모델은 장면이 어떻게 변하는지(동역학)를 대부분 처음부터 학습했다. O²LaF는 '하나의 사전지식(prior), 두 개의 동역학'이라는 원칙으로, 같은 사전학습 비디오 DiT(Diffusion Transformer: 트랜스포머로 노이즈를 걷어내며 영상을 생성하는 모델)에서 두 모델을 초기화한다. 첫째는 역동역학(inverse dynamics: 앞뒤 프레임을 보고 그 사이의 행동을 추정) 역할의 인코더다. 학습 가능한 행동 쿼리(action query, 행동 정보만 뽑아 담는 전용 토큰)로 프레임 변화를 요약한다. 둘째는 순동역학(forward dynamics: 현재 프레임과 행동으로 다음 프레임을 예측) 역할의, 과거만 보는 행동 조건 비디오 생성기다. 두 모델 사이를 좁은 병목(bottleneck, 정보량을 제한한 작은 잠재 코드)으로 잇고 끝단까지 함께 최적화해, 잠재 행동에 배경·외형 같은 불필요한 정보가 새지 않게 한다. 내비게이션과 로봇 조작에서, 실제 행동 레이블 몇 개만으로 잠재 코드에서 행동을 맞히는 few-shot 행동 탐침(action probing) 성능이 최고 수준이었다. 추가 학습 없이 잠재 행동을 다른 장면·다른 몸체에 그대로 옮기는 zero-shot 행동 전이도 기존보다 잘 됐다. 생성형 영상 모델 대신 미래 특징을 예측하는 표현 모델 V-JEPA2를 사전지식으로 써도 경쟁력 있는 결과를 보였다.",
-          "tags": [
-            "Latent Action",
-            "Video Diffusion",
-            "Inverse/Forward Dynamics",
-            "Video Pretraining",
-            "Cross-Embodiment"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.26617",
-          "extra_url": "https://showlab.github.io/o2laf",
-          "date": "2026-11-19",
-          "reason": "좋아요를 받은 2607.11397(WALA, 실행 가능한 잠재 행동)과 2410.11758(LAPA), 2607.27138(DLAM), 2609.21948(GALA)은 모두 잠재 행동 모델을 쓰지만 동역학은 대부분 처음부터 학습한다. O²LaF는 '사전학습 비디오 생성기를 역·순동역학 양쪽의 초기값으로 쓰자'는 다른 축을 제시한다. 2608.19613(What Matters for Latent Actions, 잠재 행동 설계 공간 실증 연구)이 정리한 병목 크기·정보 누출 문제를 생성 사전지식으로 푸는 시도라 바로 대조해 읽기 좋다. V-JEPA2 변형은 보유한 2404.08471(V-JEPA)과 이어진다. 오늘 함께 추천한 LAOM(2502.00379)과는 '잡음 섞인 실제 영상에서 행동 정보만 골라내는 법'이라는 같은 문제를 다르게 풀고, pool의 2611.22077(ReLAP, JEPA 공간 순환 영상 예측 기반 잠재 행동)과도 직접 비교된다.",
-          "rec_date": "2026-11-21"
-        },
-        {
           "id": "2611.20460",
           "title": "Stochastic Self-Distillation for Flow-Based Vision-Language-Action Models (VLA-SSD)",
           "authors": "Jingru Guo, Alessandra Russo, Joey Bose, Christos Ziakas",
@@ -328,24 +346,6 @@
           "date": "2026-11-16",
           "reason": "보유 논문 2410.24164(π0)·2504.16054(π0.5)의 플로우 매칭 행동 헤드를 RL로 다듬는 문제를 정면으로 다룬다. 2607.27782(RedFlow, 실패를 행동 수준 교정으로 바꾸는 플로우 VLA RL)·2608.16837(HAF, 잠재 공간 RL로 휴머노이드 적응)이 RL 신호를 넣는 위치를 바꿔 우회했다면, VLA-SSD는 정책 자체를 확률밀도를 계산할 수 있는 1단계 정책으로 바꿔 정면으로 푼다. 행동 헤드를 7.7배 빠르게 만든다는 점은 최근 등록한 추론 지연 논문 2608.23831(Learning to Act While Waiting)과도 이어진다. pool의 2510.25889(πRL, Flow-SDE로 플로우 VLA에 무작위성을 주입해 온라인 RL)와는 '무작위성을 어떻게 만들 것인가'를 두고 정확히 비교되고, 오늘 함께 추천한 DPPO(2409.00588)가 이 계열의 출발점이다.",
           "rec_date": "2026-11-21"
-        },
-        {
-          "id": "2611.22356",
-          "title": "SR-VLA: Stall-Reduced VLA Execution via Predicted-Input Lookahead and Selective KV Cache Repair",
-          "authors": "Tao Zhang, Yi Zhong, Jinhao Ruan, Yipeng Gao, Linfeng Zhong, Youming Yang, Yuan Wang",
-          "summary_ko": "VLA(Vision-Language-Action, 영상·언어를 입력받아 로봇 행동을 출력하는 모델)는 다음 행동 묶음(action chunk, 여러 스텝 분량의 행동을 한 번에 출력한 것)을 계산하는 동안 로봇이 멈추는 '제어 정지(stall)'가 생긴다. 미리 추론을 돌려두는 비동기 조기 추론(asynchronous early inference)으로 지연을 숨길 수는 있지만, 미리 쓴 입력과 실제 도착한 입력이 다르면 엉뚱한 행동을 할 위험이 있고, 그렇다고 매번 전부 다시 계산하면 미리 한 작업이 낭비된다. SR-VLA는 현재 행동 묶음을 실행하는 동안 가벼운 행동 조건 예측기가 다음 경계 시점의 카메라 영상과 고유수용 상태(proprioception, 관절 각도 등 로봇 자신의 몸 상태)를 미리 예측하고, 얼려둔(frozen) VLA가 이 예측 입력으로 KV 캐시(트랜스포머가 앞서 계산한 키·값을 저장해 재사용하는 메모리)와 행동 묶음을 투기적으로 미리 계산하게 한다. 실제 입력이 들어오면 예측과 실제의 차이 및 과제 조건을 보고 미리 만든 행동을 그대로 쓸지, 어긋난 부분만 골라 KV 캐시를 고칠지(selective KV repair) 결정한다. LIBERO에서 동기식 π0.5·OpenVLA-OFT 대비 질의 속도가 각각 2.67배·1.27배 빨라졌고 성공률은 비슷하게 유지됐으며, 목표물이 움직이는 교란 상황에서도 1.52~1.93배 속도 향상을 보였다.",
-          "tags": [
-            "Async Inference",
-            "Inference Latency",
-            "KV Cache",
-            "Speculative Execution",
-            "VLA"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.22356",
-          "extra_url": "",
-          "date": "2026-11-17",
-          "reason": "가장 최근 등록된 보유 논문들(2609.18207 실시간 VLA용 RL, 2608.23831 추론 지연 속 행동 학습)이 모두 Inference Latency·Async Inference 태그를 달고 있어 지금 관심이 몰린 주제다. 2608.23831이 '지연 중에도 행동하도록 정책을 RL로 다시 학습'하는 접근이라면 SR-VLA는 정책을 얼려둔 채 '입력을 예측해 미리 계산하고 틀린 부분만 고친다'는 시스템 쪽 해법이라 정면 비교가 된다. KV 캐시를 재사용한다는 점에서 2607.14695(Reflex 스트리밍 추론, KV Cache 태그)·2608.27384(FlashVLA 스트리밍 행동 디코딩)와 같은 계열이고, 기준선이 보유 논문 2504.16054(π0.5)라 수치 해석도 쉽다. pool의 2611.14969(로봇 실행 제약 하 VLA 서빙)·2611.19709(플로우 매칭 세계 행동 모델의 잔차 재사용)와 묶어 '추론 비용을 숨기는 세 가지 방법'으로 읽을 만하다.",
-          "rec_date": "2026-11-20"
         }
       ]
     },
@@ -353,6 +353,60 @@
       "key": "related",
       "label": "관련 논문",
       "items": [
+        {
+          "id": "2603.16666",
+          "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+          "authors": "Tianyuan Yuan, Zibin Dong, Yicheng Liu, Hang Zhao · 칭화대 IIIS · Galaxea AI",
+          "summary_ko": "WAM(World Action Model: 사전학습된 영상 생성 모델 위에서 미래 영상과 로봇 행동을 함께 예측하는 정책)은 대부분 '상상하고 실행'한다. 미래 영상을 여러 번의 잡음 제거로 생성한 뒤, 그걸 보고 행동을 낸다. 이 때문에 추론이 느리다. 이 논문은 WAM이 좋은 이유를 둘로 쪼개 묻는다. 하나는 학습 때 미래 영상을 예측하게 하는 목적 함수가 내부 표현을 좋게 만드는 효과다. 다른 하나는 실행 때 실제로 미래를 그려 보는 효과다. 기존 WAM은 둘이 엉켜 있어 무엇이 성능을 만드는지 알 수 없었다. Fast-WAM은 둘을 떼어낸다. 학습 때는 영상 예측을 함께 학습(video co-training)하고, 실행 때는 미래 영상 생성을 아예 건너뛴다. 모델은 Wan2.2-5B 영상 DiT(Diffusion Transformer: 확산 생성용 트랜스포머)와 1B짜리 행동 전문가 DiT를 묶은 6B 모델이다. 묶는 방식은 MoT(Mixture-of-Transformer)다. 모달리티마다 다른 트랜스포머 가중치를 쓰되, 한 시퀀스 안에서 주의(attention)는 함께 계산한다. 입력 토큰은 세 묶음이다. 현재 관측의 깨끗한 영상 토큰, 학습 때만 쓰는 잡음 섞인 미래 영상 토큰, 그리고 행동 토큰이다. 주의 마스크로 행동 토큰은 현재 관측만 보고 미래 영상 토큰은 보지 못하게 막는다. 그래서 영상 예측이 바탕 표현을 다듬어도 미래 정보가 행동 쪽으로 새지 않는다. 실행 때는 현재 관측을 영상 DiT에 한 번만 통과시켜 얻은 표현으로 행동을 만든다. 행동과 미래 영상은 모두 flow matching(잡음에서 정답 쪽으로 옮겨 가는 속도장을 학습하는 생성 방식)으로 학습한다. 공정한 비교를 위해 같은 틀 안에서 변형 셋을 만들었다. 영상과 행동을 함께 잡음 제거하는 Joint 변형, 영상을 먼저 생성하고 그걸 보고 행동을 내는 IDM 변형, 그리고 영상 예측 학습만 뺀 변형이다. RoboTwin 2.0에서 Fast-WAM 91.8%, Joint 90.6%, IDM 91.3%로 셋이 비슷했다. 영상 예측 학습을 빼면 83.8%로 떨어졌다. LIBERO에서도 97.6%·98.5%·98.0% 대 93.5%로 같은 양상이었다. 실행 때 미래를 그리느냐보다, 학습 때 영상을 예측하게 했느냐가 훨씬 중요했다는 뜻이다. 로봇 데이터 사전학습(embodied pretraining) 없이도 RoboTwin에서 사전학습한 Motus(87.8%)를 넘고 LingBot-VA(92.2%)와 비슷했다. 실제 Galaxea R1 Lite 로봇의 수건 접기에서 영상 예측 학습을 뺀 변형은 성공률 10%에 완료 시간도 가장 길었다. 추론 지연은 190ms로, IDM 변형(810ms)보다 4배 이상 빨랐다.",
+          "tags": [
+            "World Model",
+            "WAM",
+            "Video Co-Training",
+            "Real-Time Control",
+            "Flow Matching"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2603.16666",
+          "extra_url": "https://yuantianyuan01.github.io/FastWAM/",
+          "date": "2026-03-17",
+          "reason": "오늘 새 논문으로 추천한 G0.7(2611.31822)이 바로 이 Fast-WAM을 5분 문맥과 대규모 데이터로 키운 것이다. 보유 G0.5(2608.11739)와 FlowWAM(2607.13017) 요약에도 Fast-WAM이 비교 기준(RoboTwin 91.8%)으로 등장한다. 보유 WAM 논문들을 읽을 때 '미래 영상 예측이 실제로 무슨 역할을 하나'라는 질문의 기준점이 된다. 보유 BadWAM(2607.15207)은 WAM이 미래는 맞게 그리면서 행동은 틀리는 현상을 보였다. Fast-WAM은 실행 때 아예 그리지 않아도 된다는 쪽이라, 두 논문을 함께 보면 상상과 행동의 관계가 선명해진다. 비교 대상인 Motus의 후속작이 보유 Motus2(2608.30237)이고, LingBot-VA의 후속작이 보유 LingBot-VA 2.0(2607.08639)이다. pool의 Video Policy(2508.00795)는 반대로 영상 생성 모델을 그대로 정책으로 쓰는 쪽이다.",
+          "rec_date": "2026-12-01"
+        },
+        {
+          "id": "2101.04882",
+          "title": "Asymmetric Self-Play for Automatic Goal Discovery in Robotic Manipulation",
+          "authors": "OpenAI (Matthias Plappert, Raul Sampedro, Tao Xu, Ilge Akkaya, Vineet Kosaraju, Peter Welinder 외 · Lilian Weng, Wojciech Zaremba) · OpenAI",
+          "summary_ko": "사람이 요청할 수 있는 어떤 물체 재배치 과제든 푸는 하나의 목표 조건부 정책(goal-conditioned policy: 원하는 최종 상태를 입력으로 받아 그 상태를 만드는 정책)을 강화학습으로 키우려 하면 문제가 생긴다. 어떤 목표들로 학습시켜야 하는가? 물체를 무작위로 흩어 놓는 식으로는 '집어서 공중에 든 상태' 같은 흥미로운 목표가 거의 나오지 않는다. 반대로 사람이 목표를 일일이 설계하면 규모를 키울 수 없다. 이 논문은 비대칭 셀프플레이(asymmetric self-play)로 목표를 자동 생성한다. 같은 로봇 팔을 쓰는 두 에이전트 Alice와 Bob이 게임을 한다. 같은 초기 장면에서 Alice가 정해진 시간 동안 물체를 움직이고, 그 마지막 상태가 Bob의 목표가 된다. Bob은 자기 환경 복사본에서 그 상태를 재현하려 한다. Bob이 실패하면 Alice가 보상을 받으므로, Alice는 점점 Bob이 못 푸는 어려운 목표를 낸다. 덕분에 사람이 짠 커리큘럼(쉬운 것부터 어려운 것 순으로 과제를 주는 학습 순서) 없이도 난이도가 저절로 올라간다. 중요한 점은 Alice가 낸 목표가 항상 실제로 달성 가능하다는 것이다. Alice의 궤적 자체가 하나의 해답이기 때문이다. 이를 이용해 ABC(Alice Behavioral Cloning)를 더했다. Bob이 실패한 목표에 한해, Alice의 궤적을 시연으로 다시 라벨링해 행동 복제(시연을 그대로 따라 하게 하는 지도학습)로 함께 학습한다. Bob이 성공한 목표의 궤적은 쓰지 않는데, Alice가 우연히 도달한 비효율적 궤적을 따라 하지 않게 하려는 것이다. 또 행동 복제 손실에 PPO(정책이 한 번에 너무 크게 바뀌지 않게 제한하는 강화학습 알고리즘)식 클리핑을 걸어 학습을 안정시켰다. 한 에피소드에서 Alice는 목표를 최대 5개까지 연달아 내고, Bob은 실패할 때까지 차례로 푼다. 블록 1~2개 환경의 평가 과제는 밀기, 면 뒤집기, 집어서 공중에 놓기, 쌓기다. 이 과제들을 직접 섞어 학습한 기준 모델은 수작업 커리큘럼을 붙여도 집기와 쌓기를 배우지 못했다. 반면 셀프플레이로만 학습한 Bob은 이 과제들을 한 번도 직접 학습하지 않고 풀었다. 이어 ShapeNet 물체를 무작위로 놓은 환경으로 키워, 영상과 상태를 함께 입력받는 정책을 학습했다. 이 정책은 식탁 차리기, 블록 쌓기, 간단한 퍼즐처럼 처음 보는 목표와 물체로 된 평가 과제에도 별도 학습 없이(zero-shot) 일반화했다. 실험은 모두 시뮬레이션이며, 환경은 robogym으로 공개됐다.",
+          "tags": [
+            "Self-Play",
+            "Automatic Curriculum",
+            "Goal-Conditioned RL",
+            "Zero-Shot Generalization",
+            "Manipulation"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2101.04882",
+          "extra_url": "https://robotics-self-play.github.io",
+          "date": "2021-01-13",
+          "reason": "오늘 새 논문으로 추천한 RALLY(2611.37676)는 '과제를 내는 Alice와 푸는 Bob' 구조를 대형 모델 하네스로 옮긴 것이다. 이 논문은 그 구조로 로봇 조작에서 처음 보는 과제에 대한 일반화를 보인 대표작이다. 차이도 분명하다. 여기서 Alice는 Bob을 행동으로만 관찰하는 신경망이고, RALLY의 Alice는 Bob의 코드를 직접 읽는다. RALLY가 비교한 커리큘럼·환경 설계 기법(SFL, OMNI-EPIC 등)도 이 계보에 있다. 좋아요한 ASPIRE(Aspire)·ENPIRE(2606.19980)와 pool의 RoboEvo²(2611.34675)·CoachSI(2611.25529)는 모두 '스스로 연습 과제를 만들어 나아지는 로봇'을 다루는데, 이 논문이 그 원류다. 실패한 목표에만 Alice 궤적을 시연으로 쓰는 ABC는, 보유 FlowDAgger(2607.08877)·RedFlow(2607.27782)처럼 실패 지점에서만 교정 데이터를 쓰는 설계와 같은 직관이다.",
+          "rec_date": "2026-12-01"
+        },
+        {
+          "id": "2510.10274",
+          "title": "X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model",
+          "authors": "Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu 외 · 교신 Tai Wang, Xianyuan Zhan · 칭화대 AIR · Shanghai AI Lab · 베이징대",
+          "summary_ko": "여러 로봇의 데이터를 섞어 VLA(카메라 영상·언어 지시를 받아 로봇 행동을 내는 모델)를 사전학습하면, 로봇마다 다른 것이 행동 공간만이 아니다. 카메라 위치·시야, 영상의 분위기, 과제 분포도 제각각이다. 기존 모델(π0, GR00T 등)은 주로 로봇별 행동 출력층을 따로 두는 데 그쳐서, 나머지 차이는 모델이 알아서 흡수해야 했다. X-VLA는 이 차이를 소프트 프롬프트(soft prompt)로 흡수한다. 소프트 프롬프트는 글자로 된 지시가 아니라, 데이터 출처(로봇·설정)마다 따로 두는 학습 가능한 임베딩 벡터 묶음이다. 이 벡터를 입력에 붙이면, 모델이 '지금 어떤 로봇과 카메라 구성의 데이터인지'를 처음부터 알고 표현을 만든다. 저자들은 대안 세 가지와 비교했다. 출력층만 로봇별로 두는 방식, HPT식 입력 투영(로봇별 투영층으로 관측을 공통 공간에 맞추는 방식), 하드웨어 설명을 문장으로 넣는 언어 프롬프트다. 소프트 프롬프트의 학습이 가장 안정적이었다. HPT식은 사전학습된 VLM 표현을 흔들어 학습이 불안정했고, 언어 프롬프트는 설명문을 사람이 써야 해서 확장이 어려웠다. 구조는 단순하다. 고정 시점 카메라와 지시문은 VLM 인코더(Florence-Large)로 처리한다. 손목 카메라처럼 빠르게 변하는 보조 시점은 별도 시각 인코더로 처리한다. 그 뒤 표준 트랜스포머 인코더를 쌓아 flow matching(잡음에서 정답 행동으로 옮겨 가는 생성 방식)으로 행동 묶음을 만든다. 로봇별로 따로 두는 파라미터는 소프트 프롬프트와 행동 입출력 선형층뿐이며, 전체의 0.04%다. 행동은 말단(그리퍼 끝)의 위치·회전·그리퍼 개폐로 통일했다. 사전학습은 DROID·RoboMIND·AgiBot에서 고른 29만 에피소드(로봇 5종, 설정 7가지)로 했다. 새 로봇에 붙일 때는 2단계를 거친다. 먼저 본체를 얼린 채 새 소프트 프롬프트만 학습해 데운다(warm-up). 그다음 본체와 프롬프트를 함께 미세조정한다. 0.9B 모델이 시뮬레이션 6종(자율주행 NAVSIM 포함) 중 5종에서 최고 성능을 냈다. LIBERO 98%, Simpler-WidowX 96%였다. LoRA(원래 가중치는 얼리고 작은 저랭크 행렬만 학습하는 미세조정)로 전체의 1%인 900만 파라미터만 학습해도 LIBERO 93%, Simpler-WidowX 54%가 나왔다. 30억 파라미터를 모두 미세조정한 π0와 비슷한 수준이다. 양팔 Agilex 로봇의 옷 개기에서는 시연 1,200개(Soft-Fold 데이터셋, 공개)만으로 성공률 거의 100%, 시간당 33벌을 냈다. 학습된 프롬프트를 t-SNE(고차원 벡터를 2차원에 펼쳐 보는 시각화)로 보면 하드웨어 설정별로 모였다. 시점만 다른 두 Franka 설정은 서로 섞여 있었다. 출처를 기계적으로 나누는 게 아니라 로봇 간 유사성을 반영한다는 뜻이다.",
+          "tags": [
+            "VLA",
+            "Cross-Embodiment",
+            "Soft Prompt",
+            "Flow Matching",
+            "LoRA"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2510.10274",
+          "extra_url": "https://thu-air-dream.github.io/X-VLA/",
+          "date": "2025-10-11",
+          "reason": "오늘 새 논문으로 추천한 CogACT2(2611.37948)가 관련 연구에서 '유연한 cross-embodiment 적응을 위한 소프트 프롬프트 트랜스포머'로 직접 인용한 모델이다. 둘 다 '단순한 구조 + 데이터 정리'를 내세우지만, 로봇 간 차이를 푸는 방법이 다르다. X-VLA는 로봇별 학습 벡터로 흡수하고, CogACT2는 카메라 좌표 통일로 없앤다. 보유 Qwen-RobotManip(2606.17846: 80차원 정규 상태-행동 표현)과 UCAG-P(2608.26058: 카메라 중심 행동 기하)까지 넣으면 cross-embodiment 정렬 방식 네 가지를 한자리에서 비교할 수 있다. 보유 GR00T N1(2503.14734)처럼 로봇별 입출력 층을 두는 방식이 이 논문의 비교 기준이다. 보유 ZETA(2609.02546)가 cross-embodiment 전이를 통제 실험으로 따졌다면, X-VLA는 그 전이를 프롬프트 데우기와 LoRA 1% 학습으로 싸게 만드는 쪽이다. 사전학습 데이터는 보유 DROID(2403.12945)와 겹친다.",
+          "rec_date": "2026-12-01"
+        },
         {
           "id": "2411.19309",
           "title": "GRAPE: Generalizing Robot Policy via Preference Alignment",
@@ -676,60 +730,6 @@
           "date": "2025-02-01",
           "reason": "좋아요를 받은 2607.11397(WALA)은 '행동 레이블 있는 시연+레이블 없는 영상'을 함께 쓰고, 2609.19846(행동 유사도 지도로 잠재 행동 모델의 몸체 간 전이 개선)도 약한 지도를 넣는다. 이 '잠재 행동에 실제 행동 지도를 조금 섞어야 한다'는 흐름의 근거가 된 논문이 LAOM이다. 2608.19613(What Matters for Latent Actions)에 LAPO 태그가 붙어 있을 만큼 컬렉션은 LAPO 계열을 깊게 다루지만, '방해 요소가 있는 실제 영상에서 잠재 행동이 깨진다'는 실패 조건 분석은 비어 있다. 오늘 추천한 O²LaF(2611.26617)가 좁은 병목과 생성 사전지식으로 같은 정보 누출 문제를 푸는 만큼 함께 읽기 좋다.",
           "rec_date": "2026-11-21"
-        },
-        {
-          "id": "2503.00200",
-          "title": "Unified Video Action Model (UVA)",
-          "authors": "Shuang Li, Yihuai Gao, Dorsa Sadigh, Shuran Song",
-          "summary_ko": "영상 예측과 행동 예측을 하나의 모델로 묶은 '통합 비디오-행동 모델'이다. 영상은 행동 예측에 풍부한 장면 정보를 주고, 행동은 영상 예측에 동역학 정보를 주므로 둘을 함께 학습하면 서로 이득이지만, 기존 영상 생성 기반 정책은 행동 정확도와 추론 속도에서 직접 정책 학습을 따라가지 못했다. UVA는 영상과 행동을 함께 담는 공동 잠재 표현(joint video-action latent)을 학습하고, 디코딩은 두 개의 가벼운 확산 헤드(diffusion head, 노이즈를 걷어내며 출력을 생성하는 작은 모듈)로 분리한다. 덕분에 추론 시에는 영상 생성을 건너뛰고 행동만 빠르게 뽑을 수 있다. 학습 때 영상이나 행동 입력을 선택적으로 가리는 마스킹 학습(masked training)을 써서, 하나의 모델로 정책 학습뿐 아니라 순방향 동역학(행동→다음 영상)·역방향 동역학(영상 변화→행동) 추정과 영상 생성까지 수행한다. 각 전용 방법과 비교해 성능 손해 없이 범용 해법이 될 수 있음을 보였다.",
-          "tags": [
-            "World Action Model",
-            "Video Prediction",
-            "Masked Training",
-            "Diffusion Head",
-            "Forward/Inverse Dynamics"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2503.00200",
-          "extra_url": "https://unified-video-action-model.github.io/",
-          "date": "2025-02-28",
-          "reason": "컬렉션에 World Model(17편)·World Action Model 계열 논문이 많지만 그 출발점 중 하나인 UVA는 빠져 있다. 보유 논문 2607.19343(Masked Visual Actions for Unified World Modeling, 마스킹으로 순방향/역방향 동역학 통합)은 UVA의 '마스킹 학습으로 한 모델이 정책·동역학·영상 생성을 모두 수행' 아이디어를 대형 비디오 모델로 확장한 것이고, 2607.13017(FlowWAM)·2607.08639(LingBot-VA 2.0)·2607.15207(BadWAM)도 '영상과 행동을 함께 생성하는 모델'이라는 같은 축 위에 있어, UVA를 기준점으로 두면 각 설계 차이가 선명해진다. 저자 Shuran Song은 보유 논문 2303.04137(Diffusion Policy)·2402.10329(UMI)의 교신저자라 같은 계보에서 정책→세계 행동 모델로 넘어가는 지점을 보여준다.",
-          "rec_date": "2026-11-20"
-        },
-        {
-          "id": "2511.14759",
-          "title": "π*0.6: a VLA That Learns From Experience (RECAP)",
-          "authors": "Physical Intelligence (Ali Amin, Raichelle Aniceto, Ashwin Balakrishna, Kevin Black 외)",
-          "summary_ko": "VLA(Vision-Language-Action) 모델이 실제 배포 경험으로부터 강화학습(RL)을 통해 스스로 나아지게 하는 방법을 다룬 Physical Intelligence의 논문이다. 핵심 기법 RECAP(RL with Experience and Corrections via Advantage-conditioned Policies)은 '이득 조건 정책(advantage-conditioned policy, 각 행동이 평균보다 얼마나 좋았는지를 나타내는 advantage 값을 입력으로 함께 넣어, 추론 때 좋은 쪽 행동을 고르게 하는 방식)'으로 거대 VLA를 RL 학습한다. 사람 시연, 로봇이 직접 수행하며 모은 온폴리시(on-policy) 데이터, 자율 실행 중 사람이 원격조종으로 끼어들어 바로잡은 개입 데이터를 모두 한 자기개선 루프에 섞는다. 먼저 오프라인 RL로 범용 VLA π*0.6을 사전학습한 뒤, 로봇에서 직접 데이터를 모아 특정 과제에 특화시킨다. 이렇게 학습한 모델은 실제 가정에서 빨래 개기, 상자 조립, 전문 에스프레소 머신으로 커피 만들기를 해냈고, 가장 어려운 과제에서는 처리량을 두 배 이상 늘리고 실패율을 약 절반으로 줄였다.",
-          "tags": [
-            "VLA",
-            "Real-World RL",
-            "Offline RL",
-            "Advantage Conditioning",
-            "Self-Improvement"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2511.14759",
-          "extra_url": "https://www.pi.website/blog/pistar06",
-          "date": "2025-11-18",
-          "reason": "컬렉션은 π 계열(2410.24164 π0, 2504.16054 π0.5, 2604.15483 π0.7)을 모두 갖고 있지만 그 사이 'RL로 경험에서 배우는' 단계인 π*0.6이 빠져 있다. 최근 등록된 2609.18207(실시간 VLA용 RL)·2608.23831(추론 지연 하 RL 미세조정)과 2609.03591(1,500시간 시연 → 온폴리시 교정, DAgger)이 다루는 '배포 데이터로 정책 개선'의 대표 기준점이며, 좋아요를 받은 2606.19980(ENPIRE, 에이전트형 실세계 자기개선)이 코딩 에이전트로 푸는 문제를 RECAP은 advantage 조건화라는 학습 레벨에서 푼다는 대비가 뚜렷하다. 2607.29613(WCM, 세계 비평 모델 기반 VLA RL)·2607.27782(RedFlow, 실패를 행동 교정으로 전환)를 읽을 때도 비교 기준이 된다.",
-          "rec_date": "2026-11-20"
-        },
-        {
-          "id": "2510.25889",
-          "title": "πRL: Online RL Fine-tuning for Flow-based Vision-Language-Action Models",
-          "authors": "Kang Chen, Zhihao Liu, Tonghe Zhang, Zhen Guo, Si Xu, Hao Lin, Hongzhi Zang, Xiang Li 외",
-          "summary_ko": "π0·π0.5 같은 플로우 매칭(flow matching, 노이즈에서 행동으로 가는 연속 경로를 학습하는 생성 방식) 기반 대형 VLA에 온라인 강화학습을 적용하는 방법이다. 이런 모델은 행동이 여러 단계의 노이즈 제거 과정을 거쳐 생성되기 때문에, 정책 경사(policy gradient) 계열 RL에 꼭 필요한 '이 행동이 나올 로그 확률(log-likelihood)'을 정확히 계산하기 어렵다. πRL은 두 가지 해법을 낸다. ① Flow-Noise: 노이즈 제거 과정을 이산 시간 MDP(Markov Decision Process, 상태·행동·보상으로 이뤄진 순차 의사결정 문제)로 보고 학습 가능한 노이즈 네트워크를 붙여 정확한 로그 확률을 계산한다. ② Flow-SDE: 결정론적 미분방정식(ODE)을 확률적 미분방정식(SDE)으로 바꿔 탐색용 무작위성을 넣고, 노이즈 제거 단계와 환경 상호작용을 2층 MDP로 엮는다. 여러 벤치마크에서 지도학습 미세조정(SFT)만 한 모델보다 분포 내·분포 밖 모두 성능이 크게 올랐다.",
-          "tags": [
-            "Flow Matching",
-            "Online RL",
-            "VLA",
-            "Flow-SDE",
-            "Fine-Tuning"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2510.25889",
-          "extra_url": "https://github.com/RLinf/RLinf",
-          "date": "2025-10-29",
-          "reason": "Flow Matching은 컬렉션에서 VLA 다음으로 많은 태그(20편)인데, 보유한 플로우 매칭 VLA(2410.24164 π0, 2504.16054 π0.5)를 RL로 직접 미세조정하는 기반 기법이 없다. 보유 논문 2608.23831은 DSRL(정책 가중치는 두고 입력 노이즈만 RL로 조정)로 같은 문제를 우회하고, 2607.27782(RedFlow)는 오프라인 RL로 플로우 매칭 VLA를 교정하는데, πRL은 '로그 확률을 정면으로 계산해 가중치를 온라인 RL로 업데이트'하는 대조군이라 세 접근을 나란히 비교할 수 있다. 최근 등록된 2609.18207(실시간 VLA용 온라인 RL)이 다루는 '플로우 매칭 VLA를 온라인 RL로 고친다'는 흐름의 기반 기법으로 함께 읽기 좋다.",
-          "rec_date": "2026-11-20"
         }
       ]
     }
