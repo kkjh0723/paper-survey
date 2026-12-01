@@ -1,10 +1,64 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "groups": [
     {
       "key": "new",
       "label": "새로 공개된 논문",
       "items": [
+        {
+          "id": "2611.41846",
+          "title": "Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+          "authors": "Zekai Li, Jiayi Yu, Jinlu Zhang, Leyao Wei, Xinze Liu, Zekun Qi 외, He Wang, Yizhou Wang, Li Yi · 칭화대 · 베이징대 · 베이항대 · 상하이교통대 · 난카이대 · Galbot",
+          "summary_ko": "VLM(이미지와 글을 함께 이해하는 대형 모델)을 두뇌로 쓰는 로봇 에이전트는 일반 조작 벤치마크에서 이미 VLA를 앞선다. 하지만 밀리미터 단위 정렬과 안정된 접촉이 필요한 '정밀 조작'에서는 무너진다. 예를 들어 RoboDojo(42개 과제의 공개 순위표가 있는 시뮬레이션 조작 벤치마크)에서 최고 에이전트 하네스의 전체 평균은 68.9%다. 그런데 열쇠 꽂기 과제는 최고 기록이 32.0%에 그친다. 저자들은 원인을 두 가지로 본다. 첫째, 분할 마스크(물체 영역을 칠한 이미지)로 위치를 잡는 기존 방식은 밀리미터 정확도가 나오지 않는다. 둘째, VLM 호출 한 번에 약 25초가 걸려서 접촉 동작을 폐루프(매 순간 센서를 보고 바로 고치는 제어)로 할 수 없다. 이 두 능력은 프롬프트나 코드를 고쳐서는 채울 수 없고 학습시켜야 한다는 것이 이 논문의 핵심 주장이다. Harness²는 이 학습 작업을 코딩 에이전트에게 맡긴다. 이름 그대로 '하네스를 만드는 하네스'다. 바깥 하네스(Claude 코딩 에이전트)가 시뮬레이션에서 안쪽 하네스를 짓는다. 안쪽 하네스는 배포 때 VLM(GPT-6 Astra)이 실제로 쓰는 도구 묶음이다. 바깥 에이전트는 먼저 과제를 단계로 나눈다. 그리고 단계마다 측정을 한다. 카메라 영상만 보는 정책이, 시뮬레이터의 참 상태를 보는 전문가만큼 해낼 수 있는지 보는 것이다. 해낼 수 있으면 그 단계에 부족한 것은 제어다. 그래서 시각운동 스킬(visuomotor skill: 영상을 받아 행동을 내는 정책)을 학습한다. 해내지 못하면 부족한 것은 인식이다. 그래서 시각 위치추정기(localizer)를 학습한다. VLM이 매번 똑같이 처리하는 단계는 스크립트로 굳힌다. 스킬의 학습 데이터는 강화학습으로 키운 '특권 교사'가 만든다. 특권 교사는 시뮬레이터의 참 상태를 보는 정책으로, TD3 알고리즘으로 행동 묶음 단위로 학습한다. 교사들은 DAgger(학생이 실제로 방문한 상태에 교사가 정답 행동을 달아 주는 반복 모방학습)로 하나의 π0.5 학생 정책에 증류된다. 학생은 영상과 관절 상태만 본다. 위치추정기는 분할 마스크 대신 CAD 모델 위에 정한 키포인트를 예측하는 작은 ResNet-18 망(KPNet)이다. 그리퍼가 물체를 가려도 점 몇 개만 보이면 6자유도 자세를 계산할 수 있기 때문이다. 정답 라벨은 시뮬레이터의 참 자세로 자동 생성하므로 사람 주석이 필요 없다. 바깥 에이전트는 모든 과제에 똑같은 '방법 노트' 하나만 받는다. 그리고 처음으로 실패하는 단계를 찾아 그 도구를 고치는 일을 모든 단계가 통과할 때까지 반복한다. RoboDojo의 정밀 과제 8개에서 평균 성공률은 69.0%였다. 과제별 기존 최고 기록의 평균(38.5%)보다 높고, 과제에 따라 최대 8.2배였다. 같은 8개 과제에서 시뮬레이션 시연으로 미세조정한 π0.5는 평균 0.8%에 그쳤다. 빈 경험 라이브러리에서 시작해도, 충전기 꽂기 과제의 하네스를 7.1시간 만에 94.5%까지 지었다(사람 개입 1회). 시뮬레이션에서 만든 하네스를 실제 양팔 로봇에 그대로 옮겼다. 실제 시연 없이도, 두 삽입 과제 모두에서 과제당 실제 시연 100개로 사후학습한 π0.5보다 높았다. VLM이 로봇을 직접 제어할 때와 비교하면 VLM 호출은 2.6배, 소요 시간은 1.9배 줄었다.",
+          "tags": [
+            "Agentic Robotics",
+            "Harness",
+            "Coding Agent",
+            "Fine-Grained Manipulation",
+            "Sim2Real"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.41846",
+          "extra_url": "https://galaxygeneralrobotics.github.io/Harness-2/",
+          "date": "2026-11-30",
+          "reason": "좋아요한 ASPIRE(Aspire)·ENPIRE(2606.19980)·GaP(2607.05369)는 모두 모델 가중치는 그대로 두고 코드·프롬프트·스킬 라이브러리를 고쳐서 나아지는 하네스였다. Harness²는 그 방식이 정밀 조작에서 막히는 지점을 짚는다. 그리고 코딩 에이전트가 신경망 도구를 직접 학습시키게 해서 한 단계 더 나간다. ASPIRE·ENPIRE·Harness VLA를 모두 인용한다. 좋아요한 Harness VLA(2607.08448)가 고정된 VLA를 프리미티브로 부렸다면, 여기서는 그 VLA 스킬 자체를 에이전트가 단계별로 만들어 넣는다. 좋아요한 FM-VLA(2607.18231)와 보유 Facet-0(2609.01596)이 다룬 접촉 정밀 조작(삽입 등)을 에이전트 쪽에서 푼 사례이기도 하다. 학생 정책은 보유 π0.5(2504.16054)이고, 보유 Teach and Grow(2608.17209)와 Code as Policies(2209.07753)도 인용된다. pool의 X-Harness(2611.34778)는 VLM과 VLA를 잇는 하네스 설계를 대규모로 실측했다. pool의 ForceHarness(2611.21099)는 고정된 프런티어 모델에 힘 정보를 붙였다. Harness²는 여기에 '부족한 능력은 학습으로 채운다'는 다른 답을 낸다. 오늘 관련 논문으로 함께 추천한 CaP-X(2603.22435)가 출발점이다. CaP-X는 사람이 만든 추상화를 빼면 코딩 에이전트 성능이 무너진다는 문제를 수치로 보였다.",
+          "rec_date": "2026-12-02"
+        },
+        {
+          "id": "2611.41351",
+          "title": "Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models (E2EWAM)",
+          "authors": "Junming Zhao, Shi Sheng, Jiacheng You, Chenxi Li, Bowen Hu, Chengbo Yuan, Yingdong Hu, Weirui Ye, Yang Gao · 칭화대 · 상하이 치즈연구원 · Spirit AI · 베이징대 · 저장대 · MIT",
+          "summary_ko": "WAM(World Action Model: 미래 장면과 로봇 행동을 함께 예측하도록 학습하는 정책)은 영상을 픽셀이 아니라 잠재 공간(latent space: 인코더가 이미지를 압축해 만든 특징 벡터 공간)에서 예측한다. 이 잠재 공간은 정책의 입력이면서 동시에 미래 예측의 정답 역할을 한다. 그런데 대부분의 WAM은 이 공간을 다른 목적으로 만들어진 것 그대로 고정해 쓴다. 영상 생성 모델의 VAE(픽셀 복원용 압축기) 잠재를 쓰거나, DINOv3·V-JEPA 2 같은 범용 시각 인코더의 특징을 쓴다. 둘 다 행동과 무관한 목표로 학습됐다. 그래서 조작에 필요 없는 질감은 남기고, 필요한 움직임 정보는 놓칠 수 있다. 이 논문은 인코더까지 WAM과 함께 처음부터 끝까지(end-to-end) 학습할 때의 설계 선택들을 통제 실험으로 하나씩 따진다. 출발점은 JEPA(Joint-Embedding Predictive Architecture: 픽셀 대신 특징 공간에서 미래를 예측하면서 인코더도 함께 학습하는 구조)다. 결론은 단계별 레시피로 정리된다. ① 행동 전문가(action expert: 행동을 생성하는 별도 트랜스포머)는 인코더 특징과 예측기 특징을 모두 봐야 했다. 또 행동 손실의 기울기가 세계 모델 전체로 흘러가게 할수록 분포 밖(OOD) 강건성이 꾸준히 올랐다. ② 시각 감독으로는 미래 4프레임을 한 번에 예측하는 방식(future-chunk prediction)이 가장 좋았다. 행동만 학습할 때와 비교해 LIBERO는 71.95%→95.85%, 교란 버전인 LIBERO-Plus는 2.09%→27.20%로 올랐다. ③ 인코더를 함께 학습하면 모든 입력이 거의 같은 특징으로 뭉개지는 붕괴(collapse)가 생긴다. 이를 막는 기법 중에서는 EMA(천천히 갱신되는 복사본 인코더가 예측 정답을 만드는 방식) 하나가 가장 나았다. 특징 분포를 표준 가우시안에 맞추는 정규화(SIGReg·VISReg)는 이보다 못했다. ④ 가장 중요한 발견은 붕괴를 막아도 남는 '느린 특징 지름길(slow-feature shortcut)'이다. 인코더도 함께 학습되므로 예측의 정답 자체가 바뀔 수 있다. 그러면 모델은 예측기를 잘 만드는 대신, 예측하기 어려운 움직임 정보를 표현에서 지워서 손실을 줄인다. 게다가 조작 장면의 대부분은 정지한 배경이라 그냥 복사하면 맞는다. 그래서 학습 신호가 배경에 묻힌다. 저자들은 두 가지 처방을 냈다. 첫째는 시간 주파수 손실이다. 미래 4프레임의 예측 오차를 DCT(신호를 느린 성분과 빠른 성분으로 나누는 변환)로 분해한다. 그리고 시간에 따라 변하는 성분의 오차에 일정한 평균 성분보다 2배 가중치를 준다. 둘째는 정적 패치 마스킹이다. 시간이 지나도 거의 변하지 않는 이미지 조각은 예측 손실에서 뺀다. 둘을 합치자 LIBERO-Plus 성공률이 30.43%(EMA만 사용)에서 36.90%로 올랐다. 학습된 특징에서 로봇 손끝 속도를 읽어 내는 정확도도 좋아졌다. 이 레시피를 로봇 데이터와 사람 1인칭 영상 약 6,400시간으로 1.6B 크기까지 키운 것이 E2EWAM이다. 같은 사전학습 조건에서 고정 잠재 공간을 쓰는 WAM들을 앞섰다. LIBERO-Plus 84.46%, RoboTwin 2.0(깨끗한 장면에서 학습해 무작위 장면에서 평가) 56.78%를 기록했다. 실제 로봇 5개 과제(옷 개기, 돌아가는 하노이탑에 고리 끼우기, USB 꽂기 등)에서 π0.5와 OpenWAM-α를 앞섰다. 데이터를 늘릴수록 성능이 로그-선형으로 좋아졌다.",
+          "tags": [
+            "World Action Model",
+            "Representation Learning",
+            "JEPA",
+            "Slow Feature",
+            "Flow Matching"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.41351",
+          "extra_url": "http://e2ewam.github.io",
+          "date": "2026-11-30",
+          "reason": "좋아요한 WALA(2607.11397)는 DINOv3 같은 고정된 시각 특징 위에서 잠재 행동을 배웠다. E2EWAM은 이처럼 고정 특징을 물려받는 방식과 잠재 공간까지 함께 학습하는 방식을 같은 조건에서 맞붙인다. 보유 VLA-JEPA(2602.10098)와 V-JEPA(2404.08471)를 직접 인용한다. 그리고 JEPA 계열을 행동 학습에 끝까지 붙였을 때 무엇이 망가지는지(느린 특징 지름길) 보여 준다. 보유 WCM(2607.29613)이 기반으로 삼은 LeJEPA의 가우시안 정규화(SIGReg)는 행동 손실과 함께 쓸 때 EMA만 쓰는 것보다 못했다. 보유 What Matters for Latent Actions(2608.19613)처럼 설계 공간을 통제 실험으로 훑는 형식이라 함께 읽기 좋다. 저자 Yang Gao·Yingdong Hu·Jiacheng You는 보유 Data Scaling Laws in Imitation Learning(2410.18647)의 저자이기도 하다. pool의 Fast-WAM(2603.16666)은 학습 때의 영상 예측이 핵심이라는 것을 보였다. E2EWAM은 한 걸음 더 들어가 그 예측을 어떤 잠재 공간에서 하느냐를 파고든다. 평가에는 pool의 LIBERO-Plus(2510.13626)를 썼다. 오늘 관련 논문으로 함께 추천한 JEPA Slow Features(2211.10831)가 이 논문의 핵심 현상을 처음 짚은 연구다.",
+          "rec_date": "2026-12-02"
+        },
+        {
+          "id": "2611.40946",
+          "title": "RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling",
+          "authors": "Chi Zhang, Shumin Meng, Yingge Xie, Xiao Long, Zhaoxi Chen, Wanpeng Zhang, Sipeng Zheng, Zongqing Lu · 베이징대 · BeingBeyond · 저장대",
+          "summary_ko": "대형 모델 에이전트는 스킬(잡기·옮기기처럼 재사용할 수 있는 동작 함수)을 조합해 로봇을 부린다. 이때 보통은 '계획 → 실행이 끝날 때까지 대기 → 다시 계획'을 번갈아 한다. 이러면 로봇이 움직이는 동안 두뇌는 놀고, 두뇌가 생각하는 동안 로봇은 멈춘다. 실행 도중 컵이 미끄러져도 동작이 끝날 때까지 알아채지 못한다. RA-RT는 정해진 실제 시간 예산 안에서 인식·계획·동작·복구를 함께 조율하는 비동기 스킬 스케줄링 틀이다. 스킬을 호출하면 끝날 때까지 기다리지 않고 '실행 중'이라는 접수증(pending receipt)이 바로 돌아온다. 그래서 플래너 하나가 로봇이 움직이는 동안에도 계속 추론할 수 있다. 실행 중간에 진행 상황이나 실패 보고가 들어오면, 동작이 끝나기 전에 반응한다. run_if라는 장치로 '앞 스킬이 성공하면 곧바로 실행할 다음 스킬'을 미리 예약해 둘 수도 있다. 반대로 물건을 놓을 위치처럼 새 관측이 필요한 결정은 기다렸다가 내린다. 인식처럼 읽기만 하는 도구는 병렬로 돌린다. 로봇을 움직이는 도구는 한 번에 하나만 실행되게 해서 충돌을 막는다. 스킬 묶음은 선행 연구 RPent의 것을 이어받았다. LIBERO로 미세조정한 π0.5 VLA 스킬, 모션 프리미티브, SAM 3 기반 3D 인식으로 이뤄진다. 이 방식이 통하려면 플래너가 빨라야 한다. 그래서 Qwen3.5-9B를 작은 로컬 플래너로 학습시킨다. 교사는 API로 부르는 DeepSeek-V4.1-Flash다. 문제는 추론하는 동안에도 로봇이 계속 움직인다는 점이다. 그래서 느린 교사가 본 장면(잡기 완료)과 빠른 학생이 본 장면(잡는 중)이 다를 수 있다. 이를 맞추려고 '시간 정렬 DAgger'를 쓴다. 학생의 실행을 잠시 멈춰 두고, 학생이 실제로 본 상태에 교사가 로봇 시계 밖에서 정답 결정을 달아 준다. 이어서 성공한 실행 기록으로 한 번 더 다듬어 결정을 간결하게 만든다. 추론은 세 가지로 빠르게 한다. 프롬프트 앞부분의 계산 결과를 재사용하는 KV 캐시, 추론 토큰 수 상한, 그리고 추측 디코딩(speculative decoding: 가벼운 예측기가 여러 토큰을 먼저 내고 본 모델이 한 번에 검증하는 기법)이다. 시뮬레이션은 실제 시간과 같은 속도로 돌리고, 200·400·800초 예산 안에 과제를 끝낸 비율을 쟀다. LIBERO·LIBERO-Pro·LIBERO-Plus 평균에서 RA-RT(DeepSeek 플래너)는 200초 예산에 79.9%, 800초 예산에 93.3%였다. 같은 플래너와 스킬을 쓰는 직렬 방식 RPent는 각각 21.3%, 66.0%였다. CaP-Agent0·ASPIRE·RoboRSI처럼 코드를 생성하는 에이전트는 이 시간 제한 안에서 0~5%에 그쳤다. 로컬 9B 플래너도 73.6%, 88.8%로 API 교사에 근접했다. 실제 로봇은 4종(Franka, RealMan 한 팔·두 팔, 손목 카메라만 있는 ReBot)에서 9개 과제를 실제 로봇 미세조정 없이 평가했다. 비동기 DeepSeek 플래너는 60회 중 80.0% 성공해, 같은 모델의 직렬 실행(51.7%)보다 높았다. 로컬 9B는 직렬 41.7%에서 비동기 61.7%로 올랐다. 첫 토큰까지의 지연은 395ms로 API 플래너(938ms)의 절반 이하였다.",
+          "tags": [
+            "Agentic Robotics",
+            "Async Inference",
+            "Skill Scheduling",
+            "DAgger",
+            "Real-Time Control"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2611.40946",
+          "extra_url": "https://research.beingbeyond.com/ra-rt",
+          "date": "2026-11-30",
+          "reason": "좋아요한 계층형 VLA 오케스트레이션 연구(2606.10267)와 Harness VLA(2607.08448)는 'VLM 플래너가 고정된 VLA 스킬을 언제 부르고 언제 끝낼지'를 다뤘다. RA-RT는 같은 구조에 '실제 시간'이라는 축을 더한다. 그리고 계획과 실행을 겹치기만 해도 같은 플래너의 완수율이 크게 오른다는 것을 보인다. 좋아요한 ASPIRE(Aspire)가 비교 대상으로 나온다. ASPIRE가 200~800초 예산 안에서 0%였다는 결과는 코드 작성형 하네스의 속도 문제를 직접 드러낸다. 보유 Learning to Act While Waiting(2608.23831)·Real-Time VLA RL(2609.18207)·FlashVLA(2608.27384)는 VLA 모델 하나 안의 추론 지연을 다뤘다. RA-RT는 그 위 에이전트 층의 지연을 다룬다. 보유 ETA(2608.03924)와 오케스트레이션 격차(2607.21725, LIBERO-PRO 사용)와 같은 평가 계열이다. pool의 Tripwire(2611.27182)는 실행 도중 끼어드는 상황을 에이전트가 스스로 짠 인터럽트로 풀었으니 함께 비교해 볼 만하다. 오늘 관련 논문으로 추천한 Thinking While Moving(2004.06089)은 '움직이면서 생각하기'를 강화학습으로 처음 정식화한 원형이다. 함께 추천한 CaP-X(2603.22435)의 CaP-Agent0는 이 논문의 비교 대상이다.",
+          "rec_date": "2026-12-02"
+        },
         {
           "id": "2611.37676",
           "title": "Structuring Robotic Harnesses Through Adversarial and Collaborative Play (RALLY)",
@@ -276,42 +330,6 @@
           "rec_date": "2026-11-23"
         },
         {
-          "id": "2611.25529",
-          "title": "CoachSI: Self-Improvement of Robot Policies with a Language Coach",
-          "authors": "Jiachen Tao, Gengyu Zhang, Haoxuan Wang, Bing Liu, Yan Yan",
-          "summary_ko": "범용 로봇 정책은 단일 동작(atomic skill: '컵 집기'처럼 짧은 지시 하나로 끝나는 동작)은 잘 해내지만, 이를 이어 붙여야 하는 장기 과제에서는 자주 멈춘다. 정책이 혼자 모은 경험으로 자기 개선(self-improvement)을 시켜도 이 격차는 잘 메워지지 않는다. 자기 분포 안에서 이미 할 수 있는 행동만 반복해서 모으기 때문이다. 저자들의 진단은 '정책에 부족한 것은 기술이 아니라 다음 단계를 아는 것'이다. CoachSI는 기성 VLM(시각-언어 모델)을 가중치를 고정한 채 언어 코치로 붙인다. 코치는 로봇을 지켜보다가, 정책이 이미 이해하는 단일 동작 지시 형식으로 '다음 단계'만 말해준다. 행동 자체는 절대 출력하지 않는다. 코칭을 받아 성공한 시도는 사후 재라벨링(hindsight relabeling: 실제로 쓰인 단계별 지시 대신 원래 장기 과제 지시문을 붙여 학습 데이터로 바꾸는 것)을 거쳐 정책 미세조정에 쓰인다. 미세조정한 정책은 이후 코치 없이 혼자 배치된다. WAM(미래 장면 예측을 함께 하는 세계 행동 모델)이나 VLA가 멈춰버린 상태에서 다음 단계를 말해주자, 원래 과제 지시를 그대로 줄 때보다 하위 목표 달성률이 4.6배 높아졌다. 미세조정 후 처음 보는 장면에서 장기 과제 단독 성공률은 47.4%에서 59.3%로 올랐다. 같은 데이터 양 기준으로 사람 시연으로 미세조정한 경우보다 9.8%p, 스스로 모은 성공 사례로 미세조정한 경우보다 7.3%p 높다. 코치가 정책과 같은 카메라 영상만 보는 설정에서도 56.8%로 두 기준선을 모두 넘었다. 이 향상은 행동 생성 백본을 고정한 채 얻은 것이다.",
-          "tags": [
-            "Self-Improvement",
-            "VLM Coach",
-            "Hindsight Relabeling",
-            "Long-Horizon",
-            "Agentic Robotics"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.25529",
-          "extra_url": "https://tlxhlll.github.io/CoachSI/",
-          "date": "2026-11-19",
-          "reason": "좋아요를 누른 2606.19980(ENPIRE)에서는 코딩 에이전트가 리셋·롤아웃·검증 루프를 돌리며 실세계 정책을 자율 개선한다. 역시 좋아요를 누른 2607.08448(Harness VLA)과 2606.10267(로봇 정책 오케스트레이션 체계 연구)에서는 상위 계획기가 고정된 VLA를 단계별로 지휘한다. CoachSI는 그 중간 지점에 있다. VLM 코치는 학습 데이터를 모을 때만 '다음 단계'를 말해주고, 그 경험을 정책 안으로 증류해 배치 때는 코치 없이 돌린다. 즉 오케스트레이션의 이득을 배치 비용 없이 정책에 흡수하는 방법이라 위 논문들과 직접 비교된다. pool의 Agentic-Teacher(2611.17394, 실패 기반 VLA 후학습 데이터 엔진)와 문제 설정이 겹친다. 오늘 함께 추천한 Self-Improving Embodied Foundation Models(2509.15155)는 같은 자기 개선 문제를 보상·성공 판정 쪽에서 푼 기반 연구다.",
-          "rec_date": "2026-11-22"
-        },
-        {
-          "id": "2611.19559",
-          "title": "ResWAM: Learning What Changes, Not What Stays, for World-Action Models",
-          "authors": "Chongyu Fan, Gaowen Liu, Ramana Rao Kompella, Jason Corso, Sijia Liu",
-          "summary_ko": "세계 행동 모델(WAM, world-action model)의 미래 예측 목표를 '다음 장면 전체'에서 '지금과 달라지는 부분'으로 바꾼 연구다. WAM은 VLA(카메라 영상·언어 지시를 받아 로봇 행동을 내는 모델)에 '내 행동 뒤 장면이 어떻게 바뀔지'를 함께 예측하게 하는 모델이다. 행동 묶음(action chunk: 한 번에 예측하는 여러 스텝의 행동) 하나를 실행하는 동안 화면은 대부분 그대로다. 그래서 미래 장면 전체를 맞추게 하면 손실의 대부분이 정지한 배경을 베끼는 데 쓰인다고 저자들은 지적한다. ResWAM은 이를 시각 잔차 학습(visual residual learning)으로 해결한다. 학습 중 고정된 DINOv3(메타의 자기지도 영상 인코더) 특징 공간에서 '미래 프레임 특징 − 현재 프레임 특징', 즉 변화량만 예측하게 하는 방식이다. 이 잔차 목표는 미래 특징 전체보다 특징 행렬의 랭크(rank: 표현이 얼마나 다양한 방향을 쓰는지)가 높았다. 또 잔차 신호가 배경이 아니라 로봇 팔과 조작 물체 위치에 집중됐다. 계산 비용도 줄였다. 거대한 비디오 생성 모델 대신 0.5B(5억) 파라미터의 작은 이중 가지 DiT(diffusion transformer: 노이즈를 걷어내며 출력을 만드는 트랜스포머)를 쓴다. 한 가지는 행동을, 다른 가지는 잔차를 맡고, 둘을 조건부 플로우 매칭(flow matching: 노이즈에서 정답으로 가는 속도장을 학습해 생성하는 방식)으로 함께 학습한다(전체 2.3B). 외부 로봇 데이터 사전학습 없이 LIBERO-Plus(LIBERO에 카메라·조명 등 교란을 넣은 벤치마크) 81.1%, RoboTwin 2.0(양팔 조작 시뮬레이션 벤치마크) 93.8%로 비교 대상 중 최고 평균 성공률을 냈다. 학습·추론 연산량은 비교 대상 중 가장 적었다. 실제 로봇의 열기·놓기·쌓기 과제에서는 평균 80.0%로 π0.5보다 10.0%p 높았고, 지연은 92.7ms였다.",
-          "tags": [
-            "World Action Model",
-            "Visual Residual",
-            "DINOv3",
-            "Flow Matching",
-            "Efficient Policy"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.19559",
-          "extra_url": "",
-          "date": "2026-11-14",
-          "reason": "보유 WAM 중 2607.13017(FlowWAM)은 Wan2.2 비디오 생성 모델을, 2607.19343(Masked Visual Actions)은 Wan-Fun 14B를 바탕으로 미래 영상을 통째로 예측한다. ResWAM은 '무엇을 예측할지'(변화량만)와 '얼마나 큰 모델로'(0.5B DiT)를 동시에 줄여 이들과 정면으로 비교된다. DINOv3 특징 공간에서 미래를 맞추는 점은 좋아요를 누른 2607.11397(WALA)과 2608.14379(Reflex)와 같은 재료다. pool의 Z-sight(2611.24940)와 FLARE(2505.15659)가 고민한 '어떤 특징 공간에서 미래를 맞출까'라는 질문에, ResWAM은 '차이만 맞춰라'라는 다른 답을 낸다. 오늘 함께 추천한 DreamVLA(2507.04447)의 '움직이는 영역 중심 예측'과 아이디어가 가까워 같이 읽기 좋다.",
-          "rec_date": "2026-11-22"
-        },
-        {
           "id": "2611.26405",
           "title": "TacInno: Teaching Vision-Language-Action Models the Contact Dynamics Beyond Vision and Action",
           "authors": "Weile Li, Yunfan Lou, Muqing Shi 외 · Boxian Yao, Xiyu Zhu, Zhibo Pang",
@@ -328,24 +346,6 @@
           "date": "2026-11-19",
           "reason": "좋아요를 누른 2607.18231(FM-VLA)은 손목 힘 신호를 기억 토큰으로 압축해 VLA에 넣는다. 보유 2607.23782(N₀-VTLA)는 미래 촉각 변화를 예측하는 잠재 토큰으로 행동 전문가를 조건화한다. TacInno는 N₀-VTLA처럼 미래 촉각을 예측하지만, '영상과 행동으로 이미 예측되는 부분은 빼고 나머지만' 목표로 삼는다는 점이 정확히 다르다. 2608.25798(TacForcing)은 촉각 변화가 시각보다 100배 크다며 실행 중 촉각을 다음 블록에 반영하는데, TacInno는 그 촉각 변화의 상당 부분이 사실 예측 가능하다고 본다. 두 논문의 관점을 나란히 놓고 보면 흥미롭다. 2608.01402가 지적한 'VLA가 힘 시계열을 제대로 활용하지 못하는' 문제와도 직결된다. 오늘 함께 추천한 Reactive Diffusion Policy(2503.02881)는 촉각을 빠른 제어 루프의 입력으로 쓰는 고전적 설계라 대조해 읽기 좋다.",
           "rec_date": "2026-11-22"
-        },
-        {
-          "id": "2611.20460",
-          "title": "Stochastic Self-Distillation for Flow-Based Vision-Language-Action Models (VLA-SSD)",
-          "authors": "Jingru Guo, Alessandra Russo, Joey Bose, Christos Ziakas",
-          "summary_ko": "플로우 매칭(flow matching: 노이즈에서 정답 행동까지 이어지는 속도장을 학습하고, 여러 번의 적분 단계로 행동을 생성하는 방식) 기반 VLA를 강화학습으로 미세조정할 때의 두 걸림돌을 한 번에 푸는 방법이다. 걸림돌은 GRPO(Group Relative Policy Optimization: 같은 상황에서 여러 번 실행한 결과를 그룹으로 묶고, 그룹 평균보다 나은 시도를 강화하는 RL 기법) 같은 그룹 기반 RL에서 드러난다. 첫째, 매 실행 단계마다 여러 단계의 ODE 적분(미분방정식을 단계별로 풀어 행동을 만드는 과정)이 필요해 느리다. 둘째, 플로우 샘플러의 무작위성이 작아 같은 상황에서 뽑은 행동들이 서로 비슷하고, 그룹 내 차이가 작아 학습 신호가 약하다. VLA-SSD는 사전학습된 플로우 매칭 행동 헤드를 스스로의 교사로 삼아 '확률적 1단계 정책'으로 증류(distillation: 느린 모델의 출력을 빠른 모델이 흉내 내도록 학습)한다. 이 정책은 브라운 경로(Brownian path, 무작위 잡음이 시간에 따라 쌓인 궤적)를 조건으로 받아 노이즈에서 행동으로 한 번에 점프한다. 1단계 정책은 행동의 조건부 확률밀도를 계산할 수 있어서, 확률 비율을 쓰는 표준 정책경사 RL(보상이 높았던 행동의 확률을 직접 높이는 방법)에 바로 쓸 수 있다. π0에서 증류하면 행동 헤드의 순전파 시간이 7.7배 줄고, LIBERO(로봇 조작 시뮬레이션 벤치마크) 성공률은 원래 π0 대비 상대적으로 5.5% 떨어졌다. 대신 늘어난 샘플 다양성을 GRPO 그룹 생성에 활용해 π0.5를 후학습하면 성공률이 상대적으로 20.6% 올랐다.",
-          "tags": [
-            "Flow Matching",
-            "VLA",
-            "Online RL",
-            "Distillation",
-            "GRPO"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.20460",
-          "extra_url": "",
-          "date": "2026-11-16",
-          "reason": "보유 논문 2410.24164(π0)·2504.16054(π0.5)의 플로우 매칭 행동 헤드를 RL로 다듬는 문제를 정면으로 다룬다. 2607.27782(RedFlow, 실패를 행동 수준 교정으로 바꾸는 플로우 VLA RL)·2608.16837(HAF, 잠재 공간 RL로 휴머노이드 적응)이 RL 신호를 넣는 위치를 바꿔 우회했다면, VLA-SSD는 정책 자체를 확률밀도를 계산할 수 있는 1단계 정책으로 바꿔 정면으로 푼다. 행동 헤드를 7.7배 빠르게 만든다는 점은 최근 등록한 추론 지연 논문 2608.23831(Learning to Act While Waiting)과도 이어진다. pool의 2510.25889(πRL, Flow-SDE로 플로우 VLA에 무작위성을 주입해 온라인 RL)와는 '무작위성을 어떻게 만들 것인가'를 두고 정확히 비교되고, 오늘 함께 추천한 DPPO(2409.00588)가 이 계열의 출발점이다.",
-          "rec_date": "2026-11-21"
         }
       ]
     },
@@ -353,6 +353,60 @@
       "key": "related",
       "label": "관련 논문",
       "items": [
+        {
+          "id": "2603.22435",
+          "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+          "authors": "Letian Fu, Justin Yu, Karim El-Refai, Ethan Kou, Haoru Xue, Huang Huang, Wenli Xiao, Guanzhi Wang 외, Fei-Fei Li, Guanya Shi, Jiajun Wu, Yuke Zhu, Linxi Fan · NVIDIA · UC Berkeley · Stanford · CMU",
+          "summary_ko": "코드 정책(Code-as-Policy: 언어 모델이 인식·제어 함수를 조합한 파이썬 프로그램을 짜서 로봇을 움직이는 방식)이 실제로 얼마나 통하는지 체계적으로 재는 개방형 틀이다. 기존 코드 정책 연구는 stack_objs_in_order()처럼 사람이 과제에 맞춰 만든 고수준 함수를 에이전트에게 줬다. 그래서 좋은 성능이 에이전트의 실력인지, 사람이 깔아 준 발판(scaffolding) 덕인지 구분되지 않았다. CaP-X는 네 부분으로 이뤄진다. ① CaP-Gym은 Robosuite·LIBERO-PRO·BEHAVIOR의 187개 과제를 같은 인식·제어 프리미티브(기본 함수) 인터페이스로 묶은 환경이다. 에이전트가 관측을 받아 프로그램을 쓰면, 환경이 그것을 실행하고 결과를 돌려준다. 같은 프리미티브가 실제 로봇에서도 돌도록 설계됐다. ② CaP-Bench는 7개 과제에서 12개 언어·시각언어 모델을 세 축으로 평가한다. 첫째 축은 함수의 추상화 수준(사람이 만든 매크로 ↔ 원자적인 기본 함수)이다. 둘째 축은 상호작용 방식(한 번에 프로그램 작성 ↔ 실행 결과를 보며 여러 턴 수정)이다. 셋째 축은 시각 피드백을 주는 방식이다. 결과는 일관됐다. 사람이 만든 추상화를 많이 줄수록 잘하고, 그것을 빼면 성능이 떨어졌다. 최신 모델도 사람 전문가가 짠 프로그램보다 못했다. 다만 테스트 시점 계산을 늘리면 격차가 상당히 줄었다. 그 수단은 여러 턴 상호작용, 구조화된 실행 피드백, 시각 차분(실행 전후 이미지의 차이를 글로 바꿔 주는 모듈), 자동 스킬 합성, 여러 모델의 코드 앙상블이다. ③ 이 수단들을 묶은 학습 없는 에이전트가 CaP-Agent0다. 여러 과제에서 사람 전문가 수준에 근접했고, 일부는 사후학습한 VLA와 비슷하거나 앞섰다. ④ CaP-RL은 코딩 에이전트 자체를 강화학습으로 사후학습한다. 알고리즘은 GRPO(같은 문제에 여러 답을 내게 하고 서로 비교한 상대 점수로 학습하는 방법)이고, 보상은 과제 성공 여부다. Qwen2.5-Coder-7B의 시뮬레이션 성공률이 큐브 쌓기 4%→44%, 물 닦기 30%→93%로 올랐다. 실제 Franka 로봇에서도 큐브 들기 24%→84%, 큐브 쌓기 12%→76%였다. 시뮬레이션과 실제가 같은 도구 함수를 공유하므로, 학습된 '코드 짜는 법'이 그대로 옮겨 간다는 설명이다.",
+          "tags": [
+            "Code as Policy",
+            "Coding Agent",
+            "Benchmark",
+            "Agentic Robotics",
+            "RLVR"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2603.22435",
+          "extra_url": "https://capgym.github.io",
+          "date": "2026-03-23",
+          "reason": "좋아요한 ASPIRE(Aspire)·ENPIRE(2606.19980)와 같은 NVIDIA·UC Berkeley 계열 저자들(Letian Fu, Wenli Xiao, Guanzhi Wang, Linxi Fan 등)이 만든 코드 정책 에이전트의 기준 틀이다. ASPIRE·ENPIRE를 읽을 때 '에이전트가 사람이 만든 발판 없이 어디까지 하나'를 가늠하는 기준선이 된다. 오늘 새 논문으로 추천한 Harness²(2611.41846)는 CaP-X가 드러낸 한계, 즉 저수준 함수로 갈수록 정밀도가 무너지는 문제를 에이전트가 도구를 직접 학습시키는 방식으로 넘으려 한다. 함께 추천한 RA-RT(2611.40946)는 CaP-Agent0를 비교 대상으로 삼았다. 그리고 시간 제한이 걸리면 거의 0%라는 속도 문제를 보였다. 보유 Code as Policies(2209.07753)의 직계 후속 평가다. 보유 Learning and Transferring Closed-Loop Robot Software(2609.19906)와 ETA(2608.03924)도 같은 코드 정책 계열이다. pool의 RALLY(2611.37676)·X-Harness(2611.34778) 같은 하네스 논문을 읽을 때도 공통 배경이 된다.",
+          "rec_date": "2026-12-02"
+        },
+        {
+          "id": "2004.06089",
+          "title": "Thinking While Moving: Deep Reinforcement Learning with Concurrent Control",
+          "authors": "Ted Xiao, Eric Jang, Dmitry Kalashnikov, Sergey Levine, Julian Ibarz, Karol Hausman, Alexander Herzog · Google (Robotics at Google) · UC Berkeley · ICLR 2020",
+          "summary_ko": "로봇이 다음 행동을 고르는 동안에도 세상은 멈춰 있지 않다. 그런데 대부분의 강화학습은 '관측 → 행동 계산 → 실행 완료 → 다음 관측' 순서로, 계산하는 동안 환경이 멈춘다고 가정한다(블로킹 방식). 이 논문은 이전 행동이 아직 실행되는 도중에 다음 행동을 계산해야 하는 '동시 제어(concurrent control)'를 강화학습 문제로 처음 정식화했다. 사람이나 동물처럼 '움직이면서 생각'해야 하는 상황이다. 먼저 연속 시간 벨만 방정식(지금의 가치 = 당장 받는 보상 + 이후 가치라는 관계식)을 세운다. 그다음 시스템 지연을 고려하면서 이산 시간으로 바꾼다. 핵심 결론은 두 가지 정보를 Q함수(상태·행동 쌍의 가치를 매기는 함수)의 입력에 넣으면 된다는 것이다. 하나는 행동을 고르는 데 걸린 시간(t_AS: 관측·추론·통신 지연의 합)이고, 다른 하나는 직전 행동이다. 이 둘을 넣으면 동시 실행에서도 Q러닝의 수렴 보장이 유지된다. 같은 정보를 다르게 표현한 VTG(Vector-to-go: 관측 순간에 이전 행동 중 아직 실행되지 않고 남은 부분)도 제안했다. 구현은 기존 가치기반 심층 강화학습 알고리즘에 이 입력들을 덧붙이는 간단한 구조 확장이다. 대규모 시뮬레이션 파지(물체 잡기) 실험에서 블로킹 방식은 성공률 92.7%, 에피소드 132초였다. 아무 정보 없이 동시 실행만 하면 성공률이 84%대로 떨어졌다. VTG를 넣은 동시 실행은 성공률을 92.6%로 되찾으면서 에피소드를 83초로 줄였다. 실제 로봇 파지에서는 동시 실행 모델이 정책 실행 시간을 22.6초에서 11.5초로 약 49% 줄였다. 다만 성공률은 81.4%에서 68.6%로 다소 낮아졌다.",
+          "tags": [
+            "Concurrent Control",
+            "Async Inference",
+            "Inference Latency",
+            "Deep RL",
+            "ICLR 2020"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2004.06089",
+          "extra_url": "https://sites.google.com/view/thinkingwhilemoving",
+          "date": "2020-04-13",
+          "reason": "보유한 비동기·지연 계열 논문들이 공통으로 푸는 문제를 처음 강화학습으로 정식화한 원형이다. 그 문제는 '추론하는 동안 로봇은 이미 움직였다'는 것이다. 해당 보유 논문은 Learning to Act While Waiting(2608.23831), Real-Time VLA RL(2609.18207), FlashVLA(2608.27384), 그리고 SmolVLA(2506.01844)의 비동기 추론이다. 특히 Learning to Act While Waiting은 정책 입력에 지연 정보를 넣는 상태 확장(State Augmentation)을 썼다. 이는 이 논문의 '지연 시간·직전 행동 조건화'와 같은 발상이다. 오늘 새 논문으로 추천한 RA-RT(2611.40946)가 이 논문을 인용한다. RA-RT는 같은 문제를 VLA 아래층이 아니라 에이전트 플래너 층에서 푼다. 저자 Ted Xiao·Karol Hausman 등은 보유 RT-1(2212.06817)·SayCan(2204.01691) 팀이다. pool의 VLASH(2512.01031)도 미래 상태를 고려한 비동기 추론이라, 함께 보면 계보가 이어진다.",
+          "rec_date": "2026-12-02"
+        },
+        {
+          "id": "2211.10831",
+          "title": "Joint Embedding Predictive Architectures Focus on Slow Features",
+          "authors": "Vlad Sobal, Jyothir S V, Siddhartha Jalagam, Nicolas Carion, Kyunghyun Cho, Yann LeCun · NYU · Meta AI",
+          "summary_ko": "세계 모델(world model: 행동을 넣으면 다음 상태를 예측하는 모델)을 픽셀에서 배우는 흔한 방법은 미래 이미지를 픽셀 단위로 복원하게 하는 것이다. 하지만 복원 목표는 화면에서 작은 핵심 물체를 무시하기 쉽다. 대안인 JEPA(Joint-Embedding Predictive Architecture: 인코더가 만든 특징 공간 안에서 다음 특징을 예측하고 인코더도 함께 학습하는 구조)는 복원 없이 배운다. 이 논문은 JEPA의 근본적인 약점 하나를 짚었다. 저자들은 보상 없이 기록된 영상·행동 시퀀스만으로 JEPA를 학습했다. 특징이 한 점으로 뭉개지는 붕괴를 막는 방법으로는 두 가지를 썼다. VICReg(특징의 분산과 공분산을 규제하는 방법)와 SimCLR(같은 것끼리는 가깝게, 다른 것끼리는 멀게 하는 대조학습)이다. 실험 환경은 점 하나가 움직이는 단순한 영상이다. 배경에는 방해 잡음(무작위 잡음 또는 CIFAR-10 이미지)을 깔았다. 그리고 학습된 특징에서 점의 위치를 선형으로 읽어 낼 수 있는지 쟀다. 잡음이 매 프레임 바뀌면 JEPA는 복원 방식과 비슷하거나 더 잘했다. 그런데 잡음이 한 영상 안에서 고정돼 있으면 JEPA는 실패했고, 복원 방식은 멀쩡했다. 원인은 '느린 특징(slow feature: 시간이 지나도 거의 변하지 않는 특징)'이다. 고정된 배경 잡음을 그대로 복사해 특징으로 쓰면 다음 특징을 완벽히 맞힐 수 있다. 동시에 붕괴 방지 조건(분산·다양성)까지 만족한다. 이런 자명한 해가 존재하므로 모델은 움직이는 점을 버리고 배경만 담는다. 배경 잡음 대신 정지한 점을 하나 더 넣어도 비슷한 성능 저하가 나타났다. 즉 붕괴 방지 정규화만으로는 '무엇을 담을지'까지 보장되지 않는다는 경고다.",
+          "tags": [
+            "JEPA",
+            "World Model",
+            "Representation Learning",
+            "Slow Feature",
+            "Self-Supervised"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2211.10831",
+          "extra_url": "https://github.com/vladisai/JEPA_SSL_NeurIPS_2022",
+          "date": "2022-11-20",
+          "reason": "오늘 새 논문으로 추천한 E2EWAM(2611.41351)의 핵심 발견인 '느린 특징 지름길'을 처음 이론과 실험으로 보인 논문이다. E2EWAM은 이 문제가 로봇 조작 WAM에서도 그대로 나타난다는 것을 확인하고 처방까지 낸다. 보유 V-JEPA(2404.08471)·VLA-JEPA(2602.10098)와, LeJEPA를 기반으로 한 WCM(2607.29613)은 모두 특징 공간 예측으로 세계 모델을 배운다. 이 논문은 그 공통 약점을 이해하는 기준점이 된다. 조작 장면은 배경·테이블처럼 거의 변하지 않는 영역이 대부분이라, 이 논문의 '고정 잡음' 상황과 구조가 같다. 좋아요한 WALA(2607.11397)는 고정된 DINOv3 특징을 쓴다. 고정 특징은 학습 중에 바뀌지 않으니 이 지름길이 생기지 않는다. 대신 행동에 맞춰 다듬어지지도 않는다. 이 논문은 이런 trade-off를 이해하는 배경이 된다. 저자에 Yann LeCun이 있는 JEPA 계열 세계 모델의 초기 진단 연구다.",
+          "rec_date": "2026-12-02"
+        },
         {
           "id": "2603.16666",
           "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
@@ -676,60 +730,6 @@
           "date": "2025-03-04",
           "reason": "보유 논문 2607.28596(FA-RDP)은 이름 그대로 RDP를 확장한 연구로, RDP와 후속작 ImplicitRDP를 직접 비교 기준으로 쓴다(3개 양팔 과제 평균 RDP 35.0%, FA-RDP 81.7%). 그런데 원조 RDP는 아직 컬렉션에 없다. RDP의 '느린 계획 + 빠른 촉각 보정' 구조는 다른 보유 논문들과 비교할 원형이기도 하다. 2608.25798(TacForcing)은 행동 묶음을 블록으로 쪼개 실행 중 촉각을 다음 블록에 반영하고, 좋아요를 누른 2607.18231(FM-VLA)은 힘 신호를 기억 토큰으로 넣는다. 오늘 추천한 TacInno(2611.26405)는 촉각을 입력이 아니라 학습 목표로만 쓰는 반대 방향 설계다. RDP와 짝지어 읽으면 '촉각을 언제, 어디에 쓸 것인가'의 선택지가 정리된다.",
           "rec_date": "2026-11-22"
-        },
-        {
-          "id": "2409.00588",
-          "title": "Diffusion Policy Policy Optimization (DPPO)",
-          "authors": "Allen Z. Ren, Justin Lidard, Lars L. Ankile, Anthony Simeonov, Pulkit Agrawal, Anirudha Majumdar, Benjamin Burchfiel, Hongkai Dai, Max Simchowitz",
-          "summary_ko": "확산 정책(diffusion policy: 노이즈를 여러 단계에 걸쳐 걷어내며 행동을 생성하는 정책)을 정책경사(policy gradient: 보상이 높았던 행동의 확률을 직접 높이는 RL 방법) 계열 강화학습으로 미세조정하는 프레임워크와 실전 노하우를 정리한 논문이다. 당시에는 확산 정책의 행동 확률을 직접 계산하기 어려워, 정책경사와는 궁합이 나쁠 것이라는 추측이 많았다. DPPO의 핵심 아이디어는 디노이징 과정 자체를 '여러 단계짜리 작은 의사결정 과정'으로 펼쳐 보는 것이다. 이렇게 보면 각 디노이징 단계는 계산 가능한 가우시안 확률을 가지므로, PPO(Proximal Policy Optimization: 한 번에 정책이 너무 크게 바뀌지 않게 제한하는 대표적 정책경사 알고리즘)를 그대로 적용할 수 있다. 실험 결과 다른 확산 정책용 RL 방법들은 물론, 가우시안 등 다른 형태의 정책을 정책경사로 튜닝한 경우보다도 성능과 효율이 좋았다. 저자들은 확산 구조 덕분에 탐색이 시연 데이터 분포 근처(on-manifold)에서 구조적으로 일어나, 학습이 안정적이고 정책도 견고해진다고 분석했다. 픽셀 입력 시뮬레이션 과제를 다뤘고, 시뮬레이션에서 학습한 정책을 장기 다단계 조립 과제의 실제 로봇에 추가 학습 없이 배치하는 데에도 성공했다.",
-          "tags": [
-            "Diffusion Policy",
-            "Online RL",
-            "PPO",
-            "Fine-Tuning",
-            "Sim2Real"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2409.00588",
-          "extra_url": "https://diffusion-ppo.github.io",
-          "date": "2024-09-01",
-          "reason": "컬렉션의 핵심 축인 확산·플로우 정책(2303.04137 Diffusion Policy, 2410.24164 π0)을 RL로 후학습하는 연구가 최근 급증했다(보유 2607.27782 RedFlow·2608.16837 HAF·2608.23831, pool의 2510.25889 πRL·2511.14759 π*0.6). 이들 대부분이 비교 기준이나 출발점으로 삼는 DPPO는 아직 컬렉션에 없다. '디노이징 단계를 작은 의사결정 과정으로 펼쳐 PPO를 적용'하는 아이디어는, 오늘 추천한 VLA-SSD(2611.20460)가 '아예 1단계 확률 정책으로 증류'해 해결하려는 바로 그 비용 문제의 원점이다. 둘을 이어 읽으면 플로우 VLA 강화학습의 설계 선택지가 정리된다.",
-          "rec_date": "2026-11-21"
-        },
-        {
-          "id": "2505.15659",
-          "title": "FLARE: Robot Learning with Implicit World Modeling",
-          "authors": "Ruijie Zheng, Jing Wang, Scott Reed, Johan Bjorck 외 · Joel Jang, Seonghyeon Ye · Yuke Zhu, Linxi Fan (NVIDIA GEAR)",
-          "summary_ko": "로봇 정책이 행동을 생성하면서 '미래 관측이 어떤 특징을 가질지'도 함께 예측하게 만들어, 영상을 직접 생성하지 않고도 세계 모델의 이점을 얻는 방법이다(FLARE = Future LAtent REpresentation Alignment, 미래 잠재 표현 정렬). 확산 트랜스포머(diffusion transformer: 트랜스포머로 노이즈를 걷어내며 행동을 생성하는 정책)에 미래 예측용 학습 토큰 몇 개를 추가한다. 이 토큰의 출력이 실제 미래 관측을 인코더에 넣어 얻은 잠재 임베딩(압축된 특징 벡터)과 가까워지도록 정렬 손실을 건다. 그러면 정책 내부 표현이 '이 행동을 하면 장면이 어떻게 될지'를 품게 되어, 장기적 결과를 고려한 행동 생성이 가능해진다. 구조 변경은 기존 VLA에 토큰 몇 개를 더하는 수준으로 가볍다. 단일 팔과 휴머노이드 탁상 조작을 다루는 두 개의 멀티태스크 모방학습 시뮬레이션 벤치마크에서, 기존 정책 학습 기준선보다 최대 26% 높은 성능을 냈다. 또한 행동 레이블 없는 사람 1인칭 영상(egocentric video)을 함께 학습할 수 있다. 덕분에 처음 보는 형태의 새 물체에 대해, 로봇 시연이 단 1개뿐이어도 일반화가 크게 좋아졌다.",
-          "tags": [
-            "World Model",
-            "Latent Alignment",
-            "Diffusion Transformer",
-            "Human Video",
-            "VLA"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2505.15659",
-          "extra_url": "https://research.nvidia.com/labs/gear/flare",
-          "date": "2025-05-21",
-          "reason": "오늘 추천한 Z-sight(2611.24940)가 '외부 인코더 특징에 맞추는 기존 잠재 정렬 방식'이라고 대조하는 대상의 대표작이 FLARE다. 보유 논문 2602.10098(VLA-JEPA)·2607.04988(InternVLA-A1.5)도 같은 '미래 잠재 예측으로 VLA 보강' 계열이라 FLARE가 그 기준점이 된다. 보유 논문 2503.14734(GR00T N1)를 만든 NVIDIA GEAR 팀의 후속 연구다. 2410.11758(LAPA)의 저자 Seonghyeon Ye·Joel Jang이 참여해, '사람 영상을 행동 레이블 없이 활용한다'는 같은 목표를 잠재 행동 대신 미래 특징 예측으로 푼 다른 해법이기도 하다.",
-          "rec_date": "2026-11-21"
-        },
-        {
-          "id": "2502.00379",
-          "title": "Latent Action Learning Requires Supervision in the Presence of Distractors (LAOM)",
-          "authors": "Alexander Nikulin, Ilya Zisman, Denis Tarasov, Nikita Lyubaykin, Andrei Polubarov, Igor Kiselev, Vladislav Kurenkov",
-          "summary_ko": "잠재 행동 학습(행동 레이블 없는 영상에서 프레임 변화를 설명하는 압축 코드를 행동 대용으로 학습하는 기법)이 실제 세상 영상에서도 통하는지를 따진 연구다(ICML 2025). 이 분야의 선구 연구인 LAPO(Latent Action Policies)를 포함한 기존 연구는, 화면 변화가 거의 전부 에이전트의 행동으로 설명되는 '방해 요소 없는' 데이터만 다뤘다. 하지만 실제 영상에는 배경 움직임이나 카메라 흔들림처럼 행동과 함께 변하는 방해 요소(distractor)가 섞여 있다. 저자들은 표준 제어 과제에 움직이는 배경 영상·색 변화·카메라 위치 변화를 인위적으로 넣은 Distracting Control Suite에서 실험해, 이런 환경에서는 LAPO가 크게 무너진다는 것을 보였다. LAPO를 간단히 고친 LAOM은 잠재 행동의 품질을 선형 탐침(linear probing: 잠재 코드에서 실제 행동을 선형 회귀로 얼마나 잘 맞히는지) 기준 8배 끌어올렸다. 더 중요한 발견은, 전체 데이터의 2.5%만이라도 실제 행동 레이블로 잠재 행동 학습을 지도하면 하류 과제 성능이 평균 4.2배 좋아진다는 점이다. 즉 '완전 비지도'보다 '약간의 행동 레이블을 섞는' 쪽이 잠재 행동 모델 사전학습에 결정적이라는 결론이다.",
-          "tags": [
-            "Latent Action",
-            "Distractors",
-            "Weak Supervision",
-            "Video Pretraining",
-            "ICML 2025"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2502.00379",
-          "extra_url": "https://laom.dunnolab.ai/",
-          "date": "2025-02-01",
-          "reason": "좋아요를 받은 2607.11397(WALA)은 '행동 레이블 있는 시연+레이블 없는 영상'을 함께 쓰고, 2609.19846(행동 유사도 지도로 잠재 행동 모델의 몸체 간 전이 개선)도 약한 지도를 넣는다. 이 '잠재 행동에 실제 행동 지도를 조금 섞어야 한다'는 흐름의 근거가 된 논문이 LAOM이다. 2608.19613(What Matters for Latent Actions)에 LAPO 태그가 붙어 있을 만큼 컬렉션은 LAPO 계열을 깊게 다루지만, '방해 요소가 있는 실제 영상에서 잠재 행동이 깨진다'는 실패 조건 분석은 비어 있다. 오늘 추천한 O²LaF(2611.26617)가 좁은 병목과 생성 사전지식으로 같은 정보 누출 문제를 푸는 만큼 함께 읽기 좋다.",
-          "rec_date": "2026-11-21"
         }
       ]
     }
