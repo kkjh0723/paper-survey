@@ -1,10 +1,64 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "groups": [
     {
       "key": "new",
       "label": "새로 공개된 논문",
       "items": [
+        {
+          "id": "2612.01109",
+          "title": "TouchMem: Improving Embodied Coding Agents with Tactile Memory",
+          "authors": "Jizhong Li, Mufan Shi, Nan Min, DaLi Zhou, Shunlin Lu, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang · Fudan University · NeoteAI",
+          "summary_ko": "코딩 에이전트(VLM이 로봇 제어용 파이썬 코드를 직접 쓰고, 실행 결과를 보며 고쳐 나가는 방식)에 '촉각 기억'을 붙인 프레임워크다. 기존 코딩 에이전트는 카메라 영상과 실행 로그만 본다. 그래서 전구를 얼마나 세게 쥘지, 끈이 미끄러지는지처럼 손끝 감각이 필요한 과제에서 막힌다. 광학식 촉각 센서(GelSight·Xense: 말랑한 젤 표면이 눌린 모양을 안쪽 카메라로 찍는 센서)의 원시 이미지를 그대로 주면, VLM은 제어 논리 대신 이미지 배열을 뒤지는 불안정한 코드를 쓴다. 반대로 '단단하다' 같은 말로 바꿔 주면 숫자가 사라져 힘의 임계값을 정할 수 없다. TouchMem은 공개 코딩 에이전트 틀인 CaP-X 위에 세 모듈을 얹는다. ① 촉각 표현: 원시 센서 이미지를 세 가지 물리 특징으로 바꿔, 코드가 함수 호출로 바로 읽게 한다. 법선 접촉(어디가 얼마나 깊이 눌렸나), 마커 이동(젤 표면에 찍힌 점들이 옆으로 밀린 정도, 즉 미끄러짐·당김), 표면 질감(거칠기·무늬)이다. ② 기억 압축: 접촉 시작부터 해제까지의 여러 스텝을 '접촉 기록' 하나로 합친다. 또 성공한 실행 로그를 재사용 가능한 스킬로 증류해 감지(Sense)·동작(Act)·놓기(Place) 세 종류의 스킬 라이브러리에 넣는다. 이때 스킬 수정은 촉각 측정값의 변화가 뒷받침할 때만 받아들인다. ③ 기억 검색: 지금 과제·접촉 상황에 맞는 기록과 스킬을 꺼내되, 실시간 촉각 값과 맞는지 확인한 뒤에 쓴다. 평가는 자체 8과제 벤치마크 TouchMem-Bench(무게·거칠기·단단함 구분, 피아노 치기, 안 보이는 곳에서 물체 꺼내기, 전구 끼우기, 끈 당기기 등)로 했다. 표현 비교에서 물리 특징 방식은 평균 성공률 86.3%로, 가장 강한 기준인 글 설명 방식(20.0%)보다 66.3%p 높았다. 다른 방식이 모두 0%였던 접촉 유도 조작 4과제를 유일하게 풀었다. 원시 센서 이미지는 영상만 쓸 때보다 1.7%p 나은 데 그쳤다. 기억 비교에서는 최근 3개 에피소드의 요약을 주는 방식보다 19.6%p, 기본 스킬 라이브러리보다 9.2%p 높았다. 측정 근거 없이 글로 된 반성만으로 스킬을 고치는 SkillOpt는 오히려 기본 스킬 라이브러리보다 22.9%p 낮았다. 실패 한 번에 맞던 임계값을 덮어써 버렸기 때문이다. 외부 촉각 과제 2개(무게로 빈 캔 고르기, 캔 들기)에서는 촉각 전용 정책 FTP-1보다 29.2%p, 매 스텝 GPT-6-Astra에 영상·촉각 이미지를 직접 넣는 방식보다 11.7%p 높았고, 토큰은 81분의 1만 썼다. 실제 로봇(Xense 센서)의 전구 끼우기에서도 물리 특징 방식이 다른 표현보다 55%p 높았다. 한계는 촉각을 기본 동작 호출 사이사이에서만 읽는다는 점이다. 수백 Hz로 도는 반응형 제어와 결합하는 것은 다음 과제로 남겼다.",
+          "tags": [
+            "Coding Agent",
+            "Tactile",
+            "Memory",
+            "Skill Library",
+            "Contact-Rich"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2612.01109",
+          "extra_url": "https://flyingc2004.github.io/TouchMem/",
+          "date": "2026-12-01",
+          "reason": "좋아요한 ASPIRE를 직접 인용하며, ASPIRE처럼 '코딩 에이전트가 스킬 라이브러리를 쌓아 가며 스스로 나아지는' 계열에 촉각을 처음 넣었다. 좋아요한 2607.18231(FM-VLA)은 손목 힘 센서 이력을 VLA 안의 기억 토큰으로 압축하는 '학습형' 해법이다. TouchMem은 같은 '접촉 이력을 기억해야 풀리는 과제'를 접촉 기록과 검증된 스킬이라는 '명시적' 기억으로 푼다. 두 논문을 나란히 보면 같은 문제에 대한 두 답을 비교할 수 있다. 좋아요한 2607.08448(Harness VLA)의 기억 기반 에이전트 플래너, 2606.19980(ENPIRE)의 실세계 자기개선과도 같은 흐름이다. pool의 CaP-X(2603.22435)가 바로 이 논문의 바탕 틀이다. pool의 Harness²(2611.41846)는 '정밀한 접촉 조작은 프롬프트나 코드로는 안 되고 학습해야 한다'고 주장했다. TouchMem은 촉각을 숫자 특징으로 주면 코드만으로도 전구 끼우기·끈 당기기를 풀 수 있다는 반대 증거라 함께 읽기 좋다. 보유 2609.19906(폐루프 로봇 소프트웨어 학습·전이)의 '개선된 코드 아카이브 재사용'과도 비교된다. 보유 2209.07753(Code as Policies)이 이 계열의 출발점이다. 오늘 관련 논문으로 추천한 MemoryVLA(2508.19236)를 VLA 쪽 기억 연구로 인용한다.",
+          "rec_date": "2026-12-04"
+        },
+        {
+          "id": "2612.03019",
+          "title": "RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos",
+          "authors": "Jiayi Wu, Hadi Alzayer, Botao He, Zihao He, Cornelia Fermuller, Jia-Bin Huang, Furong Huang, Ruoshi Liu, Yiannis Aloimonos · University of Maryland, College Park",
+          "summary_ko": "사람 1인칭 영상만으로 후속학습한 세계 모델(world model: 현재 장면과 앞으로 할 동작을 주면 그 결과 장면을 예측하는 모델)이, 로봇용 파라미터를 하나도 고치지 않고 여러 로봇의 미래 영상과 접촉을 예측하게 만든 연구다. 핵심 발상은 '사람도 여러 몸 중 하나일 뿐'이라는 것이다. 카메라 영상(RGB)은 누가 움직이든 같은 형식이다. 그러니 행동과 접촉도 몸에 상관없는 공통 형식으로 쓰면, 사람 데이터와 로봇 데이터가 같은 예측 문제가 된다. 이를 위해 두 표현을 만들었다. ① VGA(Visual Geometry Action, 시각 기하 행동): 움직이는 몸의 표면 법선(surface normal: 표면의 각 점이 향하는 방향)을 관찰 카메라 시점의 이미지로 그린 것이다. 사람은 3D 손 모델로, 로봇은 URDF(로봇의 링크·관절 구조를 적은 파일)와 계획된 관절 궤적으로 똑같은 종류의 그림을 만든다. 손가락 개수나 관절 번호에 묶이지 않고, 실행 전에 계획만으로도 그릴 수 있다. ② VCF(Visual Contact Field, 시각 접촉장): 물체 표면의 어느 픽셀이 닿고 있는지를 같은 카메라 시점의 지도로 나타낸 것이다. 별도 접촉 토큰 없이, 영상 토큰의 특징에서 읽어내는 작은 출력 헤드로 예측한다. 모델은 과거 영상, VGA, 카메라 궤적을 받아 미래 영상과 접촉을 함께 예측한다. NVIDIA의 영상 생성 모델 Cosmos3-Nano를 사람 손-물체 상호작용 데이터 HOT3D만으로 2만 스텝 후속학습했다(H200 2장으로 약 1.5일). 로봇 데이터는 평가에만 썼다. 그리퍼 3종과 로봇 손 2종(휴머노이드 포함)의 500개 궤적에서, 영상 품질·동작 추종 20개 지표 중 18개에서 1위였다. 비교 대상은 DreamDojo-14B, Ctrl-World, IRASim, 원본 Cosmos3-Nano 등 최근 세계 모델이다. 접촉 시점 예측도 로봇 접촉을 판정하는 VLM(RoboInter-VLM)보다 정확했다. 그 VLM에 진짜 미래 영상을 보여 줘도 RobotZero의 예측이 더 정확했다. 활용 예로, 예측 영상을 GPT-6 판정기가 채점해 정책 순위를 매기면 RoboCasa365 시뮬레이터의 실제 순위와 거의 일치했다. 같은 정책이 낸 후보 동작 중 최고 점수를 고르면 무작위로 고를 때보다 성공률이 올랐다. 행동 표현 비교에서는 손 골격이나 3D 궤적점보다 VGA가 그리퍼·로봇 손 모두에서 나았다. 몸이 카메라 시야 밖으로 나가면 VGA로 표현할 수 없다는 한계가 있다.",
+          "tags": [
+            "World Model",
+            "Cross-Embodiment",
+            "Human Video",
+            "Contact Prediction",
+            "Video Diffusion"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2612.03019",
+          "extra_url": "https://jiayi-wu-leo.github.io/robotzero/",
+          "date": "2026-12-02",
+          "reason": "보유 2608.29242(AnyWorld)는 사람 1인칭 영상을 행동·카메라·몸으로 나눠 다시 조합하는 교차 구현 세계 모델이다. 보유 2608.26058(One Policy, Many Embodiments)은 '카메라 좌표의 손목·파지 궤적'을 몸에 상관없는 공통 행동으로 썼다. RobotZero의 VGA는 이 '카메라 시점 기하로 몸을 통일한다'는 발상을 몸 표면 전체로 넓혀 세계 모델의 조건으로 쓴다. 보유 2608.18948(RoboEdit)·2608.02580(Ego2Robot)은 사람 영상 속 팔을 지우고 로봇을 그려 넣는 '편집'으로 격차를 메웠다. RobotZero는 편집 없이 표현을 공유하는 반대 경로다. 좋아요한 2607.11643(Xiaomi-Robotics-U0)의 세계 모델 기반 데이터 합성, 보유 2607.06988(WAM-TTT)의 '사람 영상으로 배포 시점에 적응'과도 같은 방향이다. 백본 Cosmos3-Nano는 보유 2501.03575(Cosmos WFM)의 후속 모델이다. 접촉을 영상과 함께 예측하는 부분은 pool의 'Can Visual World Models See Force?'(2611.34422)와 Contact-WAM(2612.01086)이 던진 질문과 맞닿는다. 오늘 관련 논문으로 추천한 Phantom(2503.00779)과 DreamZero(2602.15922)를 모두 인용한다.",
+          "rec_date": "2026-12-04"
+        },
+        {
+          "id": "2612.04352",
+          "title": "Praxis-1: From Video Pretraining to Robot Control",
+          "authors": "Runway · Aarush Gupta, Anastasis Germanidis, Andy Chen, Anton Pankratov, Áron Filkey, Baptiste Bellot-Gurlet, Cindy Wang, Cole Garry 외 (총 27명)",
+          "summary_ko": "영상 생성 회사 Runway가 자사 영상 기반 모델을 로봇 정책으로 바꾼 WAM(World Action Model: 미래 영상과 로봇 행동을 함께 예측하는 모델)이다. 백본은 270억 파라미터 MoE(Mixture-of-Experts: 토큰마다 일부 전문가 층만 켜는 희소 구조) 영상 모델로, 토큰당 28억 파라미터만 활성화된다. 설계 원칙은 '보존하려면 떼고, 행동하려면 잇는다'이다. 영상 백본은 행동이나 관절 상태 토큰을 입력으로 받지 않는다. 그래서 영상 모델의 성질을 그대로 유지한다. 대신 3억 1,400만 파라미터의 작은 행동 전문가가 백본의 8개 층 깊이에서 특징을 읽는다. 둘은 같은 1.6초 분량 구간의 영상과 행동을 함께 디노이징(잡음을 걷어내며 생성)한다. 그래서 행동은 '모델이 상상한 미래'에 맞춰 나온다. 학습은 네 단계다. ① 대규모 일반 영상 사전학습, ② 청크 인과(chunk-causal: 앞 구간은 깨끗한 값으로 주고 현재 구간만 생성하게 해서 실시간 예측이 되게 함) 세계 모델로 바꾸는 중간학습, ③ 여러 로봇에서 행동 전문가 학습, ④ 로봇별 짧은 미세조정이다. 공개한 중간학습 체크포인트의 데이터는 사람 1인칭 영상이 48%로 가장 많고, 로봇 영상 37%, 일반 영상 14%다. 핵심 분석은 '남은 오차가 어디서 오는가'다. DROID(대규모 Franka 팔 데이터셋)의 보류 구간에서, 실제 미래 영상에서 행동을 읽을 때와 상상한 미래에서 읽을 때의 오차를 비교했다. 상상한 미래 쪽 오차가 약 5배 컸다. 즉 오차 대부분은 미래 예측에서 나오고, 다음 성능 향상은 영상 예측 개선에서 온다는 뜻이다. 실제로 같은 중간학습의 뒤쪽 체크포인트에서 미세조정할수록 점수가 높았다. NVIDIA의 RoboLab-120(테이블 위 120개 과제 시뮬레이션 리더보드, 과제당 10회)에서 1,200회 중 555회(46.25%)를 성공했다. 공개 시점 기준 WAM과 공개 로봇 기반 모델 중 1위로, FLUX 3 Action 42.9%, π0.5(Physical Intelligence의 VLA) 28.0%, DreamZero 25.7%보다 높다. 그 위의 항목은 프런티어 모델을 직접 조종하는 에이전트(에피소드당 수십 분 계산)와 비공개 모델뿐이다. 실제 Franka 팔에서는 FLUX 3 Action이 공개한 과제로 100회 중 88회 성공해, FLUX 3 Action(80회)과 대등했다(통계적으로 유의한 차이는 아님). 디노이징을 2단계만 해도 충분해서, H100 한 장으로 1.6초 분량 동작을 0.14~0.18초 만에 돌려준다. 실시간 청킹(RTC: 지금 구간을 실행하는 동안 다음 구간을 계산)을 쓰면 로봇이 멈추지 않는다. 양팔 YAM 로봇에 적응시키자, 프런티어 LLM 에이전트가 로봇을 직접 조종할 때보다 과제를 약 16배 빨리, 비용 60분의 1로 끝냈다. 반대로 영상 백본을 한 번만 돌리고 행동 전문가만 반복하는 단축 샘플러는 RoboLab-120에서 39.3%가 28.5%로 약 11%p 떨어졌다. 체크포인트 4개와 실행·서빙·미세조정 코드를 Apache 2.0으로 공개했다.",
+          "tags": [
+            "World Action Model",
+            "Video Foundation Model",
+            "Mixture-of-Experts",
+            "Human Video",
+            "Real-Time Control"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2612.04352",
+          "extra_url": "https://github.com/runwayml/praxis-1-oss",
+          "date": "2026-12-02",
+          "reason": "좋아요한 2607.15330(Xiaomi-Robotics-1)이 10만 시간 넘는 실세계 로봇 데이터로 VLA를 키웠다면, Praxis-1은 '영상 사전학습을 얼마나 잘 하느냐'로 같은 문제에 접근한다. '남은 오차의 대부분은 미래 영상 예측에서 온다'는 분석은 좋아요한 2607.11643(Xiaomi-Robotics-U0) 같은 세계 기반 모델 연구에 힘을 실어 준다. 보유 2607.08639(LingBot-VA 2.0)도 희소 MoE 영상-행동 모델이지만 처음부터 로봇 제어용으로 학습했다. Praxis-1은 범용 영상 모델을 개조하는 반대 출발점이라 비교하기 좋다. 보유 2608.30237(Motus2)과 2410.24164(π0)를 인용하며, Motus2처럼 사람 1인칭 영상에 크게 기댄다. pool의 Fast-WAM(2603.16666)은 '실행 때 미래를 상상할 필요는 없다'고 했다. Praxis-1은 백본을 한 번만 돌리면 약 11%p 떨어진다며 정면으로 다른 결과를 낸다. pool의 Video Policy(2508.00795)와 Mixture-of-Transformers(2411.04996)도 인용한다. 오늘 관련 논문으로 추천한 DreamZero(2602.15922)의 청크 인과 학습을 이어받고, 실험에서는 비교 대상으로 쓴다. 실시간 청킹으로 WAM의 느린 추론을 감추는 부분은 보유 2607.29235(FBFM)와 함께 볼 만하다.",
+          "rec_date": "2026-12-04"
+        },
         {
           "id": "2612.00978",
           "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
@@ -276,42 +330,6 @@
           "rec_date": "2026-11-29"
         },
         {
-          "id": "2611.27182",
-          "title": "Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance (TRIP)",
-          "authors": "Sunli Chen, Yun Zong, Qinhong Zhou, Xiaowen Qiu, Jiaben Chen, Zeyuan Yang, Chuang Gan · UMass Amherst · University of Minnesota",
-          "summary_ko": "로봇 에이전트(프런티어 VLM이 도구 호출로 로봇을 부리는 구조)가 사전학습 정책을 실행하는 도중에도 상황 변화를 놓치지 않도록, 에이전트가 직접 '인터럽트(interrupt: 실행 중인 작업을 끊고 제어를 돌려받게 하는 신호)' 조건을 프로그래밍하게 하는 하네스(harness: 모델과 로봇 사이에서 도구·관측·제어를 중개하는 소프트웨어 층) TRIP을 제안한다. 기존 에이전트 하네스는 턴 기반(turn-based)이다. 에이전트가 VLA(카메라 영상·언어 지시를 받아 로봇 행동을 내는 모델)나 WAM(World Action Model: 미래 영상과 행동을 함께 예측하는 모델)을 도구로 호출하면, 그 호출이 끝날 때까지 에이전트는 장면을 보지 못한다. 그 사이 사람이 로봇 경로에 들어오거나 집으려던 물체를 옮겨도 알 수 없다. 에이전트를 더 자주 부르면 이 '눈먼 구간'은 줄지만, 추론 모델은 한 번 판단하는 데 수 초가 걸리고 대부분의 제어 스텝에는 새 판단이 필요 없다. TRIP에서 에이전트는 정책을 호출할 때마다 트립와이어(tripwire: 건드리면 경보가 울리는 인계철선에서 따온 이름)를 함께 작성한다. 트립와이어는 정책과 나란히 매 제어 스텝 실행되는 작은 상태 유지(stateful) 파이썬 프로그램이다. 어떤 카메라를 볼지, 작은 VLM(실험에서는 Qwen3.5-9B)에 무엇을 물을지('사람이 어디 있나')를 스스로 정한다. 그리고 그 답을 깊이 영상·이전 측정 기록·타이머와 결합해 '사람이 0.6m 앞까지 왔고 초당 0.3m로 다가오는 중' 같은 사유와 함께 발동한다. 발동하면 하네스가 정책을 즉시 멈추고 로봇을 세운 뒤 에이전트를 깨운다. 그래서 멈추는 데 드는 시간은 에이전트 한 턴(실제 로봇 평균 4.3초)이 아니라 트립와이어 검사 한 번(0.24초)이다. 에이전트는 상황을 다시 판단해 기다리기·비켜서기·정책 재개 중 하나를 고르고, 새 상황에 맞게 트립와이어를 다시 쓴다. 예를 들어 기다리기로 했다면 '사람이 떠나면 깨워라'로 바꾼다. 트립와이어는 허용 모듈, 코드 길이, VLM 호출 수, 실행 시간에 상한이 걸린 샌드박스에서 돈다. 평가를 위해 RoboCasa365(대형 가정 주방 시뮬레이션 벤치마크)의 42개 복합 과제에 반응형 사람 아바타를 넣은 168개 장면의 RoboHD 벤치마크를 만들었다. 방해 유형은 경로 막기, 필요한 물체 옮기기, 냉장고 문 닫기 같은 설비 상태 바꾸기, 바로 옆에서 다른 일 하기의 네 가지다. 사람과 한 번이라도 닿으면 실패로 친다. 사람이 끼어들자 사전학습 정책 4종 모두 성공의 절반 이상을 잃었다. 가장 강한 Xiaomi-Robotics-1도 61.9%에서 20.8%로 떨어졌다. 같은 에이전트(GPT-6.1-sol)·도구·프롬프트를 쓰는 턴 기반 하네스와 비교하면, TRIP은 사람과 닿지 않고 끝난 비율(안전성)을 61.3%에서 81.3%로 올려 접촉을 절반으로 줄였다. 과제 성공률도 31.0%에서 38.7%로 올랐고, 로봇 작동 1분당 에이전트 호출은 30.3회에서 19.4회로 줄었다. 처음 쓴 트립와이어를 고치지 못하게 하면 안전성이 61.3%로 되돌아가, '상황에 따라 다시 쓰기'가 핵심임을 보였다. 실제 로봇의 머그 걸기·수건 걸기 과제에서는 사람이 팔을 막거나 물체를 옮기는 조건에서 40회 중 25회 성공했다. 턴 기반 하네스는 5회, 정책 단독은 1회였다. 정책은 블랙박스로 두므로 어떤 VLA·WAM에도 미세조정 없이 씌울 수 있다.",
-          "tags": [
-            "Agentic Harness",
-            "Runtime Monitoring",
-            "Human-Robot Safety",
-            "VLA",
-            "Code as Policy"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.27182",
-          "extra_url": "",
-          "date": "2026-11-20",
-          "reason": "좋아요를 누른 2607.15330(Xiaomi-Robotics-1)이 이 논문에서 가장 강한 정책으로 쓰였다. 사람이 끼어들면 그 성공률이 61.9%에서 20.8%로 무너지고, TRIP이 이를 얼마나 되살리는지 측정한다. 역시 좋아요를 누른 2607.08448(Harness VLA), 2606.10267(로봇 정책 오케스트레이션 체계 연구), 2606.19980(ENPIRE)는 모두 '고정 정책을 도구로 부르는 에이전트' 구조다. 이 논문은 그 구조에서 호출 중에는 에이전트가 눈을 감는다는 공통 한계를 정면으로 다룬다. 보유 2209.07753(Code as Policies)의 '언어 모델이 코드를 쓴다'는 발상을 계획이 아니라 실행 감시 조건에 적용한 셈이다. RoboCasa365에서 평가한다는 점은 보유 2607.26789(CheckVLA)와 같아서, '세계 모델로 검증하기'와 '코드로 감시하기'를 비교할 수 있다. 보유 2607.18060(RoboHarness), 2607.21725(오케스트레이션 격차)와도 이어진다. 오늘 관련 논문으로 함께 추천한 Code-as-Monitor(2412.04455)가 이 논문이 직접 비교하는 전신이다. pool의 InteractVLA(2611.22584), ForceHarness(2611.21099)와 함께 읽으면 하네스 계열의 최근 흐름이 잡힌다.",
-          "rec_date": "2026-11-24"
-        },
-        {
-          "id": "2611.27446",
-          "title": "GenPA: Image Generators as Efficient Robot Policies",
-          "authors": "Zian Deng, Tianyi Zhang, Zilong Zheng, Ziyu Liu, Tao Zhang, Yao Lyu, Shengbo Eben Li · Fudan · Tsinghua · TU Delft · SunRising AI",
-          "summary_ko": "이미지 생성 모델(텍스트·참조 이미지를 받아 새 이미지를 그리거나 편집하는 모델)을 미래 장면 예측 없이 곧바로 로봇 정책으로 바꾸는 방법 GenPA(Generative Perception for Action)를 제안한다. 사전학습된 영상·이미지 생성 모델을 로봇 제어에 쓰는 기존 연구는 대개 '미래 장면 예측'을 중간 고리로 삼았다. 목표 장면을 생성해 정책을 이끌거나, 예측한 영상에서 역동역학(inverse dynamics: 두 장면 사이에 어떤 행동이 있었는지 추정하는 모델)으로 행동을 뽑거나, 실행 때는 영상을 그리지 않더라도 학습 목표로는 미래 예측을 남겨두는 식이다. 저자들은 생성 사전학습에서 얻은 지시 이해·공간 이해 능력이 미래 예측을 거치지 않고도 제어에 쓰일 수 있다고 주장한다. 백본은 Black Forest Labs의 40억 파라미터 이미지 생성·편집 모델 FLUX.2 klein Base 4B다. 정류 흐름(rectified flow: 노이즈와 이미지를 직선 경로로 잇는 생성 방식) 트랜스포머 구조다. 행동 경로에서는 현재 카메라 이미지를 편집 기능의 '참조 이미지' 자리에, 작업 지시를 텍스트 자리에 넣는다. 생성할 대상 이미지 없이 백본을 한 번만 통과시키고, 그렇게 얻은 이미지 토큰 특징을 1,900만 파라미터짜리 작은 어댑터(4층 트랜스포머 디코더)가 읽어 행동 묶음(action chunk: 한 번에 예측하는 여러 스텝의 행동)을 바로 회귀한다. 학습 때는 같은 백본으로 '현재 장면의 깊이 지도를 그려라' 같은 편집 과제를 원래의 생성 목표 그대로 함께 학습한다(지각 공동학습). 그래서 지각 전용 출력 헤드를 따로 붙일 필요가 없다. 실행 때는 지각 경로를 버리고, 영상 생성도 반복적 노이즈 제거(denoising)도 없이 백본 한 번과 회귀만 수행한다. 추가 대규모 로봇 데이터 사전학습 없이 LIBERO(로봇 조작 시뮬레이션 벤치마크) 평균 99.10%를 기록했다. 같은 계열 백본에 6억 4천만 파라미터 행동 전문가를 붙인 ImageWAM(98.40%)보다 높다. 카메라·조명·언어 등 7가지 교란을 건 LIBERO-Plus에서는 83.79%, 양팔 50개 과제의 RoboTwin 2.0에서는 91.45%였다. 실제 로봇의 USB 커넥터 뽑아 꽂기 과제에서는 평균 78.0%로 VLA 기준선, Fast-WAM, ImageWAM을 앞섰고, 배경·조명 교란에서 격차가 컸다. H100 GPU에서 행동 묶음 하나를 내는 데 20.9ms가 걸려, 비교한 VLA·WAM보다 1.7~3.4배 빨랐다. 분석에서는 플로우 매칭(flow matching) 기반 행동 헤드보다 단순 회귀가 성공률과 속도 모두에서 나았다. 보조 지각 과제 중에서는 '현재 깊이'가 가장 간단하고 효과적인 기본값이었다. 미래 깊이는 현재 깊이보다 강건성이 낮았고 미래 RGB는 비슷한 수준이어서, 미래 예측이 강건성의 필수 조건은 아니라는 결론이다. 지각 과제를 여러 개 섞는다고 늘 좋아지지도 않았다.",
-          "tags": [
-            "Image Generation Backbone",
-            "World Action Model",
-            "Inference Latency",
-            "Depth Supervision",
-            "LIBERO"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.27446",
-          "extra_url": "https://deng-zian.github.io/GenPA-website/",
-          "date": "2026-11-20",
-          "reason": "보유 2607.13017(FlowWAM), 2607.08639(LingBot-VA 2.0), 2607.17454(WAM 테스트타임 스케일링) 같은 컬렉션의 WAM 계열은 '미래를 예측해야 잘 움직인다'는 전제를 공유한다. GenPA는 같은 생성 백본을 쓰면서 미래 예측을 빼고도 LIBERO·RoboTwin에서 WAM들과 대등한 성능을 내, 그 전제를 직접 시험한다. pool의 FLARE(2505.15659), DreamVLA(2507.04447), UVA(2503.00200)는 미래 예측을 학습 목표로 두는 방식이라 좋은 대조군이다. 비교표에는 보유 2606.17846(Qwen-RobotManip)과, 보유 2501.03575(Cosmos)에서 나온 Cosmos Policy가 함께 올라 있다. 큰 백본을 한 번만 통과시켜 효율을 얻는다는 점은 보유 2607.18236(Patch Policy)과 닮았다. 20.9ms 지연 분석은 보유 2608.14379(Reflex), 2608.27384(FlashVLA)의 지연 문제의식과 겹친다. 오늘 관련 논문으로 함께 추천한 Video Generators are Robot Policies(2508.00795)는 정반대로 '영상 생성이 곧 정책'이라고 주장하는 대표작이다. 같이 추천한 LIBERO-Plus(2510.13626)는 GenPA가 강건성을 재는 벤치마크다.",
-          "rec_date": "2026-11-24"
-        },
-        {
           "id": "2611.27187",
           "title": "SCAP: Stochastic Context for Action Expert Pretraining",
           "authors": "Xiao Lin, Yaoxu Lyu, Ronghao Dang 외 · Shanghang Zhang, Chengju Liu, Qijun Chen · Tongji · PKU · JD Future Academy · Fudan",
@@ -328,24 +346,6 @@
           "date": "2026-11-20",
           "reason": "좋아요를 누른 2607.15330(Xiaomi-Robotics-1)과 보유 2410.24164(π0), 2503.14734(GR00T N1)처럼 'VLM 백본 + 행동 전문가' 구조는 컬렉션의 주류다. SCAP은 그 행동 전문가를 어떻게 예열할지라는 학습 레시피 문제를 다루고, 네 가지 구조에서 모두 효과를 확인했다. 보유 2608.27550(VLAcp)이 'VLM 사전지식을 보존하는 연속 사전학습'을, 2606.17846(Qwen-RobotManip)이 '정렬이 규모를 연다'를 주장한 것과 같은 축의 연구다. 모달리티 불균형을 정규화로 다룬 보유 2609.03142(어떤 모달리티가 중요한지 감지하기)와 해법을 비교해볼 만하다. pool의 FLARE(2505.15659)가 비교 기준선으로 쓰였다. 오늘 관련 논문으로 함께 추천한 LIBERO-Plus(2510.13626)는 'VLA가 언어를 거의 무시한다'는 문제를 크게 드러낸 연구라, SCAP이 겨냥하는 시각 지름길 문제의 출발점이다.",
           "rec_date": "2026-11-24"
-        },
-        {
-          "id": "2611.25667",
-          "title": "CauSyncVLA: Causal Latent World Modeling for Asynchronous Robot Control",
-          "authors": "Xu Pan, Chubin Zhang, Xingrui Yu 외 · Ziwei Wang · NTU · A*STAR",
-          "summary_ko": "VLA(카메라 영상·언어 지시를 받아 로봇 행동을 내는 모델)는 무거운 영상 인코딩 때문에 추론이 실제 로봇 동작보다 느리다. 추론과 실행을 겹치는 비동기 실행(asynchronous execution)으로 대기 시간을 숨길 수는 있다. 하지만 그러면 정책이 이미 지나간 장면을 보고 판단하게 되고, 연속된 행동 묶음(action chunk: 한 번에 예측하는 여러 스텝의 행동) 사이 경계에서 동작이 튄다. CauSyncVLA는 '로봇이 실제로 실행한 기록'을 지각과 행동을 맞추는 공통 시계로 쓴다. 구조는 느린 흐름과 빠른 흐름으로 나뉜 이중 시스템(dual-system)이다. 느린 시각 흐름은 주기적으로 카메라 이미지를 처리해 KV 메모리 기준점(KV anchor: 트랜스포머가 이미지·지시문 부분에서 계산해 저장해둔 키·값)을 내보낸다. 빠른 제어 흐름은 그 사이에 두 가지를 한다. 첫째, 인과 잠재 세계 모델(Causal Latent World Model)이 가장 최근의 늦은 기준점과, 그 뒤 실제로 실행된 상태·행동 기록만으로 '지금 시점의 KV 메모리'를 예측한다. 미래 픽셀이나 물리 상태가 아니라, 정책이 실제로 참고하는 내부 메모리를 바로 예측하는 것이다. 이 예측기는 행동 민감 증류(action-sensitive distillation)로 학습한다. 예측한 메모리를 넣어도 고정된 원래 정책(전문가)의 행동 반응이 그대로 유지되도록 감독하는 방식이다. 둘째, 예측 플로우 웜스타트(PFWS, Predictive Flow Warm-Starting)는 이전 계획에서 아직 실행하지 않은 꼬리 부분을 플로우 매칭(flow matching: 노이즈에서 정답 행동으로 가는 속도장을 따라 행동을 생성하는 방식)의 중간 출발점으로 재사용한다. 그래서 고정된 행동 전문가가 단 한 번의 적분 단계로 남은 궤적을 현재 시점에 맞게 고친다. 이 단계에는 추가 학습이 필요 없다. 전체적으로 학습하는 것은 가벼운 예측기 하나뿐이고, 백본과 행동 전문가는 그대로 고정된다. LIBERO-10(장기 과제 10개로 된 시뮬레이션 벤치마크)에서 10스텝 동기식 정책의 성공률 91.2%를 93.8%로 올렸다. 같은 GPU에서 재계획 처리량은 5.04배로 늘었다. 교란 실험과 실제 로봇 시험에서는 동작도 더 매끄러워졌다.",
-          "tags": [
-            "Async Inference",
-            "Latent World Model",
-            "KV Cache",
-            "Flow Matching",
-            "Inference Latency"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2611.25667",
-          "extra_url": "https://xupan.top/projects/causyncvla",
-          "date": "2026-11-19",
-          "reason": "가장 최근 등록된 보유 논문 2609.18207(실시간 VLA용 RL), 2608.23831(추론 지연 속 행동 학습)과 2608.27384(FlashVLA), 2607.14695(Reflex 스트리밍 추론)가 모두 Inference Latency·Async Inference 문제를 다룬다. 이들은 정책을 다시 학습하거나 디코딩 구조를 바꾼다. CauSyncVLA는 정책을 얼려둔 채, '늦게 본 장면을 실행 기록으로 현재까지 끌어오는' 잠재 세계 모델을 끼운다. 관심 주제인 World Model과 Async Inference가 만나는 지점이다. 좋아요를 누른 2607.11397(WALA)처럼 픽셀이 아닌 잠재 공간에서 미래를 맞추지만, 그 대상이 정책의 KV 메모리라는 점이 새롭다. pool의 SR-VLA(2611.22356)는 '다음 입력을 예측해 미리 계산하고 어긋난 KV만 고친다'는 같은 문제의 시스템 쪽 해법이라 정면 비교가 된다. 오늘 관련 논문으로 함께 추천한 VLASH(2512.01031)는 '이전 행동으로 로봇 상태만 앞으로 굴려 넣는' 더 단순한 기준선이다.",
-          "rec_date": "2026-11-23"
         }
       ]
     },
@@ -353,6 +353,60 @@
       "key": "related",
       "label": "관련 논문",
       "items": [
+        {
+          "id": "2602.15922",
+          "title": "World Action Models are Zero-shot Policies (DreamZero)",
+          "authors": "Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru, You Liang Tan 외 (총 36명) · NVIDIA",
+          "summary_ko": "사전학습된 영상 확산 모델(Wan, 140억 파라미터) 위에 만든 WAM(World Action Model: 미래 영상과 로봇 행동을 함께 예측하는 모델)으로, 'WAM은 그 자체로 제로샷 정책이 된다'는 주장을 실험으로 보인 NVIDIA의 대표작이다. 문제의식은 이렇다. VLA는 처음 보는 물체·지시 같은 의미적 일반화에는 강하지만, 새 환경에서 처음 보는 물리 동작에는 약하다. DreamZero는 영상을 '세상이 어떻게 변하는지'에 대한 촘촘한 표현으로 쓰고, 미래 영상과 행동을 하나의 목적 함수로 함께 디노이징한다. 학습 목적은 flow matching(잡음에서 데이터로 가는 속도장을 학습하는 생성 방식)이고, teacher forcing(앞 구간은 정답을 깨끗하게 주고 현재 구간의 잡음 제거만 배우는 방식)을 쓴다. 영상은 구간(chunk) 단위로 자기회귀 생성한다. 그래서 앞 구간 계산을 KV 캐시로 재사용하고, 실행 중에는 생성한 영상을 실제 관측으로 바꿔 끼운다. 이 덕분에 같은 과제를 반복한 시연 없이도 이질적인 로봇 데이터에서 다양한 기술을 배운다. 실제 로봇(AgiBot G1 이동형 양팔, Franka 단팔)에서 새 과제·새 환경 일반화가 최신 VLA(GR00T N1.6, π0.5)보다 2배 이상 좋았다. 단순 구현은 행동 구간 하나에 5.7초가 걸렸다. 비동기 실행, 디노이징 단계 캐싱(16단계→4단계), 영상·행동 잡음 일정 분리 등으로 38배 빨라져 7Hz 실시간 폐루프 제어를 한다. 교차 구현 이전도 두 가지를 보였다. 첫째, 행동 라벨 없이 다른 로봇(YAM)의 영상 20분이나 사람 영상 12분만 더해도 처음 보는 과제 성능이 상대적으로 42% 넘게 올랐다. 둘째, AgiBot G1으로 사전학습한 모델이 30분 분량의 자유 조작 데이터만으로 새 로봇 YAM에 적응하면서도 제로샷 일반화를 유지했다. 더 큰 영상 모델일수록 영상 예측이 좋아지고, 그만큼 행동도 좋아진다는 분석도 함께 냈다.",
+          "tags": [
+            "World Action Model",
+            "Video Diffusion",
+            "Zero-Shot Generalization",
+            "Cross-Embodiment",
+            "Real-Time Control"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2602.15922",
+          "extra_url": "https://dreamzero0.github.io/",
+          "date": "2026-02-17",
+          "reason": "오늘 새 논문으로 추천한 Praxis-1(2612.04352)이 청크 인과 학습을 DreamZero에서 가져왔다고 밝히고, RoboLab-120과 실제 로봇 비교에서 기준선으로 쓴다. 같은 날 추천한 RobotZero(2612.03019)도 인용한다. 보유 2607.29235(FBFM)는 DreamZero를 '영상과 행동을 함께 생성하는 WAM'의 대표로 삼아 실험했다. pool의 'Can Visual World Models See Force?'(2611.34422)도 DreamZero 내부에 힘 정보가 있는지 탐침한다. 이렇게 보유·추천 논문들이 기준점으로 거듭 쓰는 모델인데, 원 논문은 아직 컬렉션에 없다. '더 큰 영상 모델일수록 행동도 좋아진다'는 결론은 Praxis-1의 '남은 오차는 영상 예측에서 온다'는 분석보다 앞서 나온 같은 방향의 증거다. 라벨 없는 사람·다른 로봇 영상으로 새 과제 성능을 올리는 실험은 보유 2607.06988(WAM-TTT)·2608.29242(AnyWorld)와 같은 질문을 다룬다. 비동기 실행으로 느린 추론을 감추는 설계는 보유 2607.08639(LingBot-VA 2.0)의 비동기 추론과 비교해 볼 만하다.",
+          "rec_date": "2026-12-04"
+        },
+        {
+          "id": "2503.00779",
+          "title": "Phantom: Training Robots Without Robots Using Only Human Videos",
+          "authors": "Marion Lepert, Jiaying Fang, Jeannette Bohg · Stanford University",
+          "summary_ko": "로봇 데이터를 하나도 모으지 않고 사람 시연 영상만으로 로봇 조작 정책을 학습해, 실제 로봇에 바로 배포한 연구다. 사람 영상을 로봇 학습에 쓰기 어려운 이유는 두 가지다. 영상에 행동 값(로봇 팔을 어디로 움직일지)이 없고, 사람 팔과 로봇 팔의 생김새가 다르다. Phantom은 둘을 '데이터 편집'으로 푼다. 먼저 행동을 만든다. 손 자세 추정 모델 HaMeR로 매 프레임 사람 손의 3D 모양을 추정한다. 이미지 한 장만으로는 절대 위치가 부정확하므로, 깊이 카메라로 얻은 손 점군과 정렬(ICP: 두 점군을 가장 잘 겹치게 맞추는 알고리즘)해 보정한다. 그다음 엄지·검지 위치로 로봇 그리퍼의 위치·방향·벌림 정도를 계산한다. 다음은 생김새를 맞춘다. 학습 영상에서 사람 팔을 분할해 지우고 배경으로 채운 뒤(inpainting), 같은 자세의 로봇을 렌더링해 덧씌운다. 실행 때는 실제 로봇이 화면에 보이므로, 학습 영상과 실행 영상이 비슷해진다. 이렇게 만든 데이터로 Diffusion Policy(확산 모델로 행동 궤적을 생성하는 모방학습 정책)를 학습했다. Franka와 Kinova 두 로봇에서 책 집어 상자에 넣기, 지름이 1.5cm만 다른 컵 포개기, 밧줄 다루기, 빗자루로 쓰레기 쓸기 같은 과제를 최대 92% 성공했다. 사람 팔을 검게 가리고 빨간 선만 그려 넣는 기존 편집 방식(EgoMimic식)과 편집 없는 기준은 모든 과제에서 실패했다. 사람 영상 950개로 학습한 쓸기 정책은 처음 보는 야외 잔디·실내 라운지에서도 작동했다. 단, 학습 때와 배포 때의 카메라 시점이 비슷해야 한다는 가정이 있다.",
+          "tags": [
+            "Human Video",
+            "Cross-Embodiment",
+            "Data Editing",
+            "Inpainting",
+            "Imitation Learning"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2503.00779",
+          "extra_url": "https://phantom-human-videos.github.io",
+          "date": "2025-03-02",
+          "reason": "오늘 새 논문으로 추천한 RobotZero(2612.03019)가 직접 인용한다. 두 논문 모두 '로봇 데이터 없이 사람 영상만으로'라는 같은 목표를 갖지만 경로가 반대다. Phantom은 영상을 로봇처럼 보이게 고쳐 정책을 학습하고, RobotZero는 사람과 로봇이 공유하는 표현을 만들어 세계 모델을 학습한다. 보유 2608.18948(RoboEdit)과 2608.02580(Ego2Robot)은 같은 '사람 팔을 지우고 로봇을 그려 넣는' 편집을 각각 1,400만 프레임, 18,561시간 규모의 데이터 생성으로 키웠다. 그 원형인 Phantom을 보면 무엇이 확장됐는지 분명해진다. 손 자세에서 그리퍼 행동을 만드는 부분은 보유 2608.26058(One Policy, Many Embodiments)의 '카메라 좌표 손목·파지 앵커' 표현과 같은 문제를 푼다. pool의 AVDC(2310.08576)는 행동 없는 영상에서 픽셀 대응점으로 행동을 복원했다. Phantom은 손 자세 추정으로 복원한다는 점에서 대비된다.",
+          "rec_date": "2026-12-04"
+        },
+        {
+          "id": "2508.19236",
+          "title": "MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation",
+          "authors": "Hao Shi, Bin Xie, Yingfei Liu, Lin Sun, Fengrong Liu, Tiancai Wang, Erjin Zhou, Haoqiang Fan, Xiangyu Zhang, Gao Huang · Tsinghua University · Dexmal · MEGVII",
+          "summary_ko": "VLA에 사람의 기억 구조를 본뜬 기억 장치를 붙여, 지난 일을 기억해야 풀리는 조작 과제를 다룬 연구다(ICLR 2026). 대부분의 VLA는 지금 화면 한 장만 보고 행동을 정한다. 그런데 조작 과제는 비마르코프적(non-Markovian: 현재 화면만으로는 다음 행동이 정해지지 않는 성질)인 경우가 많다. 예를 들어 버튼을 이미 눌렀는지는, 눌린 뒤의 화면만 봐서는 구분이 안 된다. 저자들은 인지과학의 두 기억을 빌려 온다. 짧게 붙잡아 두고 바로 쓰는 작업 기억(working memory)과, 과거 경험의 세부와 요지를 오래 보관하는 해마의 일화 기억이다. 구조는 이렇다. 7B VLM(Prismatic, Open X-Embodiment로 추가 사전학습)이 현재 관측을 두 종류의 토큰으로 바꾼다. 시각 인코더가 낸 지각 토큰(물체 위치 같은 저수준 세부)과, 언어 모델이 지시문과 함께 처리해 낸 인지 토큰(과제 진행 같은 고수준 의미)이다. 이 둘이 작업 기억이 된다. 지각·인지 기억 은행(PCMB)은 과거의 두 종류 토큰을 시간 정보와 함께 저장한다. 매 스텝 작업 기억이 은행에서 지금 결정에 필요한 항목을 찾아와 현재 토큰과 적응적으로 섞는다. 은행이 무한정 커지지 않도록, 서로 비슷한 인접 항목은 합쳐서 정리한다. 마지막으로 이 기억이 반영된 토큰을 조건으로, 확산 기반 행동 전문가가 행동 구간을 생성한다. SimplerEnv의 Bridge(WidowX 팔) 71.9%, Fractal(Google 로봇) 72.7%, LIBERO 5개 묶음 96.5%, 기억이 필요한 과제를 모은 MIKASA-Robo 41.2%로 CogACT와 π0보다 높았다. 특히 Bridge에서는 CogACT보다 14.6%p, MIKASA-Robo에서는 가장 강한 기준보다 11.8%p 높았다. 실제 로봇 12개 과제에서는 평균 84.0%였고, 시간 의존성이 큰 장기 과제에서는 기존 최고보다 26%p 높았다.",
+          "tags": [
+            "VLA",
+            "Memory",
+            "Long-Horizon",
+            "Diffusion Policy",
+            "Non-Markovian"
+          ],
+          "arxiv_url": "https://arxiv.org/abs/2508.19236",
+          "extra_url": "https://shihao1895.github.io/MemoryVLA",
+          "date": "2025-08-26",
+          "reason": "오늘 새 논문으로 추천한 TouchMem(2612.01109)이 VLA 쪽 기억 연구의 대표로 인용한다. 좋아요한 2607.18231(FM-VLA)은 힘 기억의 추가 지연(3.3ms)이 시각 기억 방식(39~129ms)보다 훨씬 작다는 점을 내세웠다. MemoryVLA는 바로 그 '시각(지각·인지) 토큰을 기억하는' 쪽의 대표 설계라, FM-VLA가 왜 힘 기억을 택했는지 이해하는 기준이 된다. 좋아요한 2607.08448(Harness VLA)과 보유 2607.18060(RoboHarness)은 기억을 정책 바깥의 에이전트에 둔다. MemoryVLA는 기억을 정책 안에 넣는 반대 설계라 대비가 분명하다. 보유 2608.11739(G0.5)가 SimplerEnv-Bridge에서 MemoryVLA(71.9%)를 비교 기준으로 쓴다. 보유 2411.19650(CogACT)과 같은 'Prismatic 7B VLM + 확산 행동 모듈' 구성에 기억 장치를 더한 형태라, 주 비교 대상도 CogACT다. 그래서 CogACT를 읽은 사람에게 무엇이 더해졌는지가 바로 보인다.",
+          "rec_date": "2026-12-04"
+        },
         {
           "id": "2411.04996",
           "title": "Mixture-of-Transformers: A Sparse and Scalable Architecture for Multi-Modal Foundation Models",
@@ -676,60 +730,6 @@
           "date": "2025-08-01",
           "reason": "오늘 새 논문으로 추천한 GenPA(2611.27446)와 정반대 입장이라 짝으로 읽기 좋다. Video Policy는 로봇 실행 영상을 생성하도록 배우는 것이 정책의 핵심이라고 보고, GenPA는 생성 백본은 쓰되 미래 예측은 필요 없다고 본다. 보유 2607.13017(FlowWAM), 2607.08639(LingBot-VA 2.0), 2607.19343(Masked Visual Actions), 2607.22535(로봇 렌더링 기반 세계 모델) 같은 WAM 계열의 '영상과 행동 공동 생성' 발상을 초기에 체계적으로 분석한 연구다. 행동 헤드는 보유 2303.04137(Diffusion Policy)의 U-Net을 가져왔고, GR00T 계열(보유 2503.14734)과 성능을 비교한다. pool의 UVA(2503.00200)를 직접 비교 대상으로 삼아 앞섰다. 행동 없는 영상으로 새 과제에 일반화한다는 결과는 보유 2410.11758(LAPA)과 좋아요를 누른 2607.11397(WALA) 같은 잠재 행동 계열과 같은 목표를 다른 경로로 푼다.",
           "rec_date": "2026-11-24"
-        },
-        {
-          "id": "2512.01031",
-          "title": "VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference",
-          "authors": "Jiaming Tang, Yufei Sun, Yilong Zhao 외 · Song Han · MIT Han Lab",
-          "summary_ko": "VLA(카메라 영상·언어 지시를 받아 로봇 행동을 내는 모델)를 실시간·동적 과제에 쓸 수 있게 하는 간단한 비동기 추론 방법이다. 보통 VLA는 동기식으로 돈다. 로봇이 추론이 끝날 때까지 기다렸다가 행동하므로 동작이 멈칫거리고, 실행 중 환경 변화에 반응하지 못한다. 추론과 실행을 동시에 하는 비동기 추론(asynchronous inference)이 대안이지만, 추론하는 동안에도 로봇과 환경은 계속 움직인다. 그래서 '예측에 쓴 시점'과 '실제로 실행되는 시점'이 어긋나 행동이 불안정해진다. 기존 비동기 방법들은 이를 막으려다 정확도를 잃거나 실행 중 추가 계산 부담을 졌다. VLASH의 아이디어는 단순하다. 이번 추론이 끝나 새 행동이 실행되기 시작할 시점의 로봇 상태를, 이전 행동 묶음(action chunk: 한 번에 예측한 여러 스텝의 행동)을 따라 앞으로 굴려(roll forward) 미리 계산한다. 그리고 이 '미래 실행 시점의 상태'를 모델 입력으로 넣는다. 모델 구조는 바꾸지 않고, 실행 중 추가 비용도 없다. 동기식 추론보다 반응 지연을 최대 11.8배 줄였고, 정확도는 모든 비동기 기준선보다 높았다. 행동 양자화(action quantization: 행동 값을 더 거친 단위로 묶어 실행 단계를 줄이는 것)를 더하면 정확도를 거의 잃지 않고 과제 완료 속도가 1.5~2.0배 빨라졌다. π0.5 같은 최신 VLA로 탁구, 두더지 잡기처럼 빠른 반응과 정밀도가 함께 필요한 과제도 해냈다. 동기식 추론으로는 실패하던 과제들이다. 코드가 공개돼 있다.",
-          "tags": [
-            "Async Inference",
-            "Inference Latency",
-            "VLA",
-            "Real-Time Control",
-            "π0.5"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2512.01031",
-          "extra_url": "https://github.com/mit-han-lab/vlash",
-          "date": "2025-11-30",
-          "reason": "보유 논문 2608.23831(추론 지연 속 행동 학습), 2609.18207(실시간 VLA용 RL), 2608.27384(FlashVLA), 2506.01844(SmolVLA의 비동기 추론)가 모두 '예측 시점과 실행 시점의 어긋남'을 다룬다. 그런데 가장 단순한 기준선인 VLASH는 아직 컬렉션에 없다. VLASH는 로봇 상태만 미래로 굴리고, 영상은 늦은 것을 그대로 쓴다. 오늘 추천한 CauSyncVLA(2611.25667)는 한 걸음 더 나가, 영상에서 나온 KV 메모리까지 실행 기록으로 갱신한다. 두 논문을 나란히 읽으면 '무엇을 미래로 끌어올지'의 선택지가 정리된다. 기준 모델이 보유 2504.16054(π0.5)라 수치 비교도 쉽다. pool의 SR-VLA(2611.22356)와도 함께 읽을 만하다.",
-          "rec_date": "2026-11-23"
-        },
-        {
-          "id": "2510.03342",
-          "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
-          "authors": "Gemini Robotics Team · Google DeepMind",
-          "summary_ko": "Google DeepMind의 로봇 모델 Gemini Robotics 2세대 기술 보고서로, 두 모델이 짝을 이룬다. Gemini Robotics 1.5는 여러 로봇 몸체(embodiment)를 하나로 다루는 VLA(카메라 영상·언어 지시를 받아 로봇 행동을 내는 모델)다. Gemini Robotics-ER 1.5는 체화 추론(ER, Embodied Reasoning: 시각·공간 이해, 과제 계획, 진행도 추정처럼 로봇에 필요한 추론) 전용 모델이다. 핵심은 세 가지다. 첫째, 새 구조와 동작 전이(MT, Motion Transfer) 기법이다. ALOHA 양팔 로봇, 양팔 Franka, 휴머노이드 Apollo처럼 서로 다른 로봇의 데이터를 함께 학습한다. 그 결과 한 로봇에서만 배운 기술이 다른 로봇에서도 추가 학습 없이 나온다. 둘째, '행동 전에 생각하기'다. VLA가 행동 사이사이에 자연어로 여러 단계의 내부 추론을 끼워 넣는다. 복잡한 다단계 과제를 더 잘 쪼개 실행하고, 로봇이 왜 그렇게 움직이는지 사용자가 읽을 수 있다. 셋째, ER 1.5는 체화 추론 벤치마크에서 당시 최고 성능을 냈다. 실제 사용에서는 두 모델을 에이전트 구조로 묶는다. ER 1.5가 상위 오케스트레이터로서 과제를 계획하고 진행도를 판단하며, 필요하면 웹 검색 같은 도구도 부른다. 그리고 단계별 지시를 VLA에 넘기면, VLA가 실제로 몸을 움직인다.",
-          "tags": [
-            "VLA",
-            "Embodied Reasoning",
-            "Agentic Robotics",
-            "Cross-Embodiment",
-            "Motion Transfer"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2510.03342",
-          "extra_url": "https://deepmind.google/models/gemini-robotics/",
-          "date": "2025-10-02",
-          "reason": "보유 논문 2607.29172(CLIFT)는 이 계열의 온디바이스 모델(Gemini Robotics On-Device)을 휴머노이드 전문가로 다듬는 연구다. 그런데 바탕이 되는 Gemini Robotics 1.5 보고서는 아직 컬렉션에 없다. ER 1.5가 계획·진행도 판단을 맡고 VLA가 실행하는 구도는, 좋아요를 누른 2607.08448(Harness VLA)과 2606.10267(로봇 정책 오케스트레이션 체계 연구)이 분석한 '상위 계획기 + 하위 VLA' 구조의 대표적인 산업 사례다. 동작 전이는 보유 2310.08864(Open X-Embodiment), 2609.02546(ZETA)이 다루는 교차 몸체 전이 문제에 대한 최신 답이다. 행동 사이에 언어 추론을 끼우는 방식은 보유 2407.08693(ECoT), 2608.11739(G0.5)와 비교된다. 오늘 추천한 ForceHarness(2611.21099)와 UniCraft(2611.26376)는 범용 프런티어 모델을 하네스로 감싸 로봇을 움직인다. 이 보고서는 로봇 전용으로 학습한 모델을 쓰는 반대쪽 접근이라 대조해 읽기 좋다.",
-          "rec_date": "2026-11-23"
-        },
-        {
-          "id": "2410.09309",
-          "title": "Adaptive Compliance Policy: Learning Approximate Compliance for Diffusion Guided Control (ACP)",
-          "authors": "Yifan Hou, Zeyi Liu, Cheng Chi 외 · Shuran Song · Stanford · Toyota Research Institute",
-          "summary_ko": "위치만 따라가던 시각 모방학습 정책이 '얼마나 단단하게 버틸지'까지 출력하게 만든 연구다. 순응성(compliance)은 로봇이 외부 힘에 얼마나 부드럽게 밀려주는지를 뜻한다. 불확실한 접촉 상황에서 위치와 힘을 동시에 다루게 해주는 핵심 성질이다. 하지만 오늘날 시각운동(visuomotor) 정책은 대부분 위치 제어만 한다. 순응성을 쓰더라도 미리 정해둔 고정 강성(stiffness: 밀렸을 때 버티는 정도, 스프링 상수에 해당)을 쓴다. ACP는 시연에서 순응성을 배워, 과제 진행에 따라(시간적으로) 그리고 방향별로(공간적으로) 강성을 바꾼다. 문제는 사람 시연만으로 완전한 순응성 파라미터를 구하는 일은 답이 하나로 정해지지 않는다는 점이다. 그래서 저자들은 두 가지 성질만 만족하는 '근사 순응성 프로필'을 시연의 힘 기록에서 추정해 학습 목표로 쓴다. 큰 접촉 힘은 피하고, 목표 궤적은 정확히 따라가게 하는 것이다. 확산 정책(diffusion policy: 노이즈를 걷어내며 행동을 생성하는 정책)이 목표 자세와 강성을 함께 생성하고, 저수준 순응 제어기가 이를 실행한다. 물건 뒤집기, 꽃병 닦기 같은 접촉이 많은 과제에서 최신 시각운동 정책보다 50% 넘게 성능이 좋아졌다.",
-          "tags": [
-            "Compliance Control",
-            "Contact-Rich",
-            "Diffusion Policy",
-            "Force",
-            "Imitation Learning"
-          ],
-          "arxiv_url": "https://arxiv.org/abs/2410.09309",
-          "extra_url": "https://adaptive-compliance.github.io/",
-          "date": "2024-10-12",
-          "reason": "보유 논문 2607.28596(FA-RDP), 2609.01596(Facet-0), 2608.01402(VLA가 접촉 과제에서 실패하는 이유)와 좋아요를 누른 2607.18231(FM-VLA)은 모두 힘을 정책의 '입력'으로 넣는다. ACP는 힘을 순응성이라는 '출력'으로 다루는 대표작이다. 보유 2303.04137(Diffusion Policy)과 2402.10329(UMI)의 저자진이 이어 낸 후속작이라 계보도 바로 이어진다. 오늘 추천한 ForceHarness(2611.21099)는 임피던스 제어 위에 고정 모델용 힘 프리미티브를 올렸다. ACP는 같은 제어 층을 시연으로 학습한다. pool의 Reactive Diffusion Policy(2503.02881)는 빠른 촉각 보정으로, TacInno(2611.26405)는 촉각을 학습 목표로만 써서 접촉 문제를 푼다. ACP까지 셋을 함께 읽으면 접촉 문제를 다루는 세 방향이 정리된다.",
-          "rec_date": "2026-11-23"
         }
       ]
     }
