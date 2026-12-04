@@ -1,6 +1,6 @@
 {
-  "state": "ok",
-  "since": "",
-  "checked": "2026-11-03 08:36:24",
-  "detail": ""
+  "state": "auth_expired",
+  "since": "2026-12-05",
+  "checked": "2026-12-05 08:30:14",
+  "detail": "매일 추천(run-recommend)에서 OAuth 만료 감지"
 }
